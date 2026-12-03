@@ -10,21 +10,25 @@
       content="池谷祐貴のポートフォリオ。フロントエンド・バックエンドの Web 開発を軸に、クラウドインフラ、データ基盤、AI 機能の組み込みまで手がけるソフトウェアエンジニアです。"
     />
 
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3f6f6" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              ink: "#1c1c1c",
-              mute: "#6f6f6a",
-              line: "#e4e2dc",
-              paper: "#f8f7f4",
-              teal: "#00897b",
+              ink: "#0e2a2b",
+              mute: "#5b6e6e",
+              line: "#d7e2e0",
+              paper: "#f3f6f6",
+              teal: "#00796b",
             },
             fontFamily: {
-              sans: ['"Noto Sans JP"', "system-ui", "sans-serif"],
-              display: ['"Jost"', '"Noto Sans JP"', "sans-serif"],
+              sans: ['"IBM Plex Sans JP"', "system-ui", "sans-serif"],
+              display: ['"Space Grotesk"', '"IBM Plex Sans JP"', "sans-serif"],
+              mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
             },
           },
         },
@@ -34,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -79,8 +83,8 @@
           >
             <div class="lg:w-[56%] hero-in">
               <p class="eyebrow flex items-center gap-4">
-                <span class="inline-block w-10 h-px bg-ink/40"></span>Software
-                Engineer
+                <span class="inline-block w-10 h-px bg-teal/60"></span
+                ><span class="text-teal normal-case">// software engineer</span>
               </p>
               <h1
                 class="mt-6 font-display font-light text-[3.4rem] leading-none sm:text-7xl lg:text-[6.5rem] tracking-[-0.01em] text-ink"
@@ -119,7 +123,7 @@
           <div class="section-inner">
             <div class="section-head reveal">
               <p class="eyebrow">
-                <span class="font-display text-ink">01</span
+                <span class="font-mono text-teal">01</span
                 ><span class="mx-3 text-line">—</span>About
               </p>
               <h2
@@ -130,7 +134,7 @@
             </div>
             <div class="mt-14 grid lg:grid-cols-12 gap-12">
               <div
-                class="lg:col-span-7 reveal space-y-6 text-[15px] md:text-base leading-loose text-ink/85"
+                class="lg:col-span-7 reveal space-y-6 text-base leading-loose text-ink/85"
               >
                 <p>
                   2016 年にエンジニアとしてのキャリアを始めて 10
@@ -180,7 +184,7 @@
                   Frontend
                 </h3>
                 <p class="mt-1 text-sm text-mute">フロントエンド</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   React / Next.js / Vue.js
                   による画面の設計と実装。型安全で、長く保守しやすい UI
                   を組み立てます。
@@ -197,7 +201,7 @@
                   Backend
                 </h3>
                 <p class="mt-1 text-sm text-mute">バックエンド</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   API
                   の設計から実装・運用まで。決済や外部サービスとの連携を含む業務システムの開発経験が豊富です。
                 </p>
@@ -213,7 +217,7 @@
                   Infrastructure
                 </h3>
                 <p class="mt-1 text-sm text-mute">インフラ</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   AWS / GCP 上のコンテナ基盤の構築と、Terraform による
                   IaC。インフラエンジニアとしての担当も可能です。
                 </p>
@@ -229,7 +233,7 @@
                   AI Integration
                 </h3>
                 <p class="mt-1 text-sm text-mute">AI 機能の組み込み</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   LLM
                   を使った分析・提案・エージェント機能を、プロダクトの機能として設計・実装します。
                 </p>
@@ -245,7 +249,7 @@
                   Data Platform
                 </h3>
                 <p class="mt-1 text-sm text-mute">データ基盤</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   金融 DWH からはじまり、BigQuery
                   を中心にしたデータパイプラインの設計・開発・運用まで。
                 </p>
@@ -261,7 +265,7 @@
                   Marketing Domain
                 </h3>
                 <p class="mt-1 text-sm text-mute">マーケティング領域</p>
-                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                <p class="mt-4 text-base leading-relaxed text-ink/80">
                   広告・SNS 媒体 API との連携、EC
                   レコメンド、インフルエンサーマーケティング、AI
                   による広告運用。
@@ -292,7 +296,7 @@
           <div class="section-inner">
             <div class="section-head reveal">
               <p class="eyebrow">
-                <span class="font-display text-ink">02</span
+                <span class="font-mono text-teal">02</span
                 ><span class="mx-3 text-line">—</span>Experience
               </p>
               <h2
@@ -312,7 +316,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社LegalOn Technologies
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     AI による広告運用サービス、および AI
                     文書レビューサービスの開発に従事。
                   </p>
@@ -332,7 +336,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     UUUM株式会社
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     インフルエンサーマーケティング Web
                     サービス、および社内データ基盤の開発を担当。
                   </p>
@@ -352,7 +356,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社HIKKY
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     VR プラットフォームのバックエンド
                     API、および社内管理画面の開発に従事。
                   </p>
@@ -378,7 +382,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社グッドサイクルシステム
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     オンライン服薬指導システム、および社内決済基盤システムの新規開発を担当。
                   </p>
                   <p class="tech">
@@ -405,7 +409,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社PLAY
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     動画配信 CMS の開発に従事。
                   </p>
                   <p class="tech">Ruby on Rails · React</p>
@@ -430,7 +434,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     クービック株式会社
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     SaaS 型予約システム（現: STORES 予約）の開発を担当。
                   </p>
                   <p class="tech">Ruby on Rails · React</p>
@@ -455,7 +459,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     ナビプラス株式会社
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     EC
                     向けレコメンドシステム（NaviPlusレコマンド）の開発に従事。
                   </p>
@@ -481,7 +485,7 @@
                   <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社フュージョントラスト・システム
                   </h3>
-                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                  <p class="mt-2 text-base leading-relaxed text-mute">
                     金融データウェアハウス（DWH）の開発に従事。
                   </p>
                   <p class="tech">Oracle</p>
@@ -495,7 +499,7 @@
           <div class="section-inner">
             <div class="section-head reveal">
               <p class="eyebrow">
-                <span class="font-display text-ink">03</span
+                <span class="font-mono text-teal">03</span
                 ><span class="mx-3 text-line">—</span>Works
               </p>
               <h2
@@ -523,7 +527,7 @@
                 </a>
                 <div class="featured-body">
                   <p class="eyebrow">
-                    <span class="font-display text-ink">01</span
+                    <span class="font-mono text-teal">01</span
                     ><span class="mx-3 text-line">/</span>Marketing × AI
                   </p>
                   <h3
@@ -531,7 +535,7 @@
                   >
                     商略AI
                   </h3>
-                  <p class="mt-5 text-[15px] leading-loose text-mute">
+                  <p class="mt-5 text-base leading-loose text-mute">
                     スモールビジネス向けの AI マーケティング支援サービス。Google
                     広告・Meta 広告・Google Analytics・Search Console・Instagram
                     のデータと、商材・顧客・予算といった事業情報を AI
@@ -568,7 +572,7 @@
                 </a>
                 <div class="featured-body">
                   <p class="eyebrow">
-                    <span class="font-display text-ink">02</span
+                    <span class="font-mono text-teal">02</span
                     ><span class="mx-3 text-line">/</span>SaaS / OSS
                   </p>
                   <h3
@@ -576,7 +580,7 @@
                   >
                     SquareEight
                   </h3>
-                  <p class="mt-5 text-[15px] leading-loose text-mute">
+                  <p class="mt-5 text-base leading-loose text-mute">
                     予約・回数券・月額サブスク・EC・アンケート・顧客管理・LINE
                     公式アカウント連携まで、スモールビジネスの運営に必要な機能をまとめた
                     Web サービス。個人で有償運営したのち、OSS
@@ -940,7 +944,7 @@ review-anti-patterns/ …</pre>
             <div class="mt-24">
               <h3 class="subhead reveal">Archive<span>2021–2022</span></h3>
               <p
-                class="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute reveal"
+                class="mt-4 max-w-2xl text-base leading-relaxed text-mute reveal"
               >
                 生成 AI
                 が普及する前に、設計から実装まですべて手で書いて作った作品です。
@@ -1084,7 +1088,7 @@ review-anti-patterns/ …</pre>
           <div class="section-inner">
             <div class="section-head reveal">
               <p class="eyebrow">
-                <span class="font-display text-ink">04</span
+                <span class="font-mono text-teal">04</span
                 ><span class="mx-3 text-line">—</span>Links
               </p>
               <h2
@@ -1167,7 +1171,7 @@ review-anti-patterns/ …</pre>
           <div class="section-inner">
             <div class="section-head reveal">
               <p class="eyebrow">
-                <span class="font-display text-ink">05</span
+                <span class="font-mono text-teal">05</span
                 ><span class="mx-3 text-line">—</span>Contact
               </p>
               <h2
@@ -1177,9 +1181,7 @@ review-anti-patterns/ …</pre>
               </h2>
             </div>
             <div class="mt-12 reveal">
-              <p
-                class="max-w-xl text-[15px] md:text-base leading-loose text-ink/85"
-              >
+              <p class="max-w-xl text-base leading-loose text-ink/85">
                 お仕事のご相談や、プロジェクトに関するお問い合わせは、メールでお気軽にご連絡ください。
               </p>
               <a href="mailto:ikeyu0806@gmail.com" class="mail-button mt-10">
@@ -1214,10 +1216,10 @@ review-anti-patterns/ …</pre>
   }
 
   #site-header.is-scrolled {
-    background: rgba(248, 247, 244, 0.82);
+    background: rgba(243, 246, 246, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid #e4e2dc;
+    border-bottom: 1px solid #d7e2e0;
   }
   .nav-link {
     position: relative;
@@ -1225,7 +1227,7 @@ review-anti-patterns/ …</pre>
   }
   .nav-link:hover,
   .nav-link.is-active {
-    color: #1c1c1c;
+    color: #0e2a2b;
   }
   .nav-link::after {
     content: "";
@@ -1234,7 +1236,7 @@ review-anti-patterns/ …</pre>
     right: 0;
     bottom: -6px;
     height: 1px;
-    background: #1c1c1c;
+    background: #00897b;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
@@ -1258,11 +1260,11 @@ review-anti-patterns/ …</pre>
   }
 
   .eyebrow {
-    font-family: "Jost", sans-serif;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 12px;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #6f6f6a;
+    color: #5b6e6e;
   }
   .section {
     padding: 7rem 0;
@@ -1284,28 +1286,28 @@ review-anti-patterns/ …</pre>
   }
   .tech {
     margin-top: 1rem;
-    font-family: "Jost", "Noto Sans JP", sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: #8a8a84;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0;
+    color: #5b6e6e;
     line-height: 1.8;
   }
   .text-link {
     display: inline-flex;
     gap: 0.4rem;
     align-items: baseline;
-    font-family: "Jost", sans-serif;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 13px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #1c1c1c;
+    color: #0e2a2b;
     border-bottom: 1px solid currentColor;
     padding-bottom: 2px;
     transition: color 0.2s;
   }
   a:hover > .text-link,
   .text-link:hover {
-    color: #00897b;
+    color: #00796b;
   }
 
   /* hero */
@@ -1341,14 +1343,14 @@ review-anti-patterns/ …</pre>
     position: relative;
     width: 1px;
     height: 48px;
-    background: #e4e2dc;
+    background: #d7e2e0;
     overflow: hidden;
   }
   .scroll-line::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: #1c1c1c;
+    background: #00897b;
     animation: scrollLine 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
   }
   @keyframes scrollLine {
@@ -1363,30 +1365,30 @@ review-anti-patterns/ …</pre>
 
   /* about */
   .stat {
-    border-top: 1px solid #e4e2dc;
+    border-top: 1px solid #d7e2e0;
     padding-top: 1rem;
   }
   .stat dt {
-    font-family: "Jost", sans-serif;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6f6f6a;
+    color: #5b6e6e;
   }
   .stat dd {
     margin-top: 0.5rem;
     font-size: 14px;
-    color: #6f6f6a;
+    color: #5b6e6e;
   }
   .stat dd {
     white-space: nowrap;
   }
   .stat dd span {
-    font-family: "Jost", sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-weight: 300;
     font-size: clamp(1.75rem, 4vw, 3.4rem);
     line-height: 1;
-    color: #1c1c1c;
+    color: #0e2a2b;
     margin-right: 0.2rem;
   }
   .skill {
@@ -1400,10 +1402,10 @@ review-anti-patterns/ …</pre>
     grid-template-columns: 1fr;
     gap: 0.75rem;
     padding: 2.25rem 0;
-    border-top: 1px solid #e4e2dc;
+    border-top: 1px solid #d7e2e0;
   }
   .timeline-item:last-child {
-    border-bottom: 1px solid #e4e2dc;
+    border-bottom: 1px solid #d7e2e0;
   }
   @media (min-width: 768px) {
     .timeline-item {
@@ -1415,17 +1417,17 @@ review-anti-patterns/ …</pre>
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-family: "Jost", sans-serif;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 15px;
-    letter-spacing: 0.06em;
-    color: #1c1c1c;
+    letter-spacing: 0;
+    color: #0e2a2b;
     height: fit-content;
     padding-top: 0.15rem;
   }
   .timeline-dash {
     width: 1.25rem;
     height: 1px;
-    background: #b9b7b0;
+    background: #00897b;
   }
 
   /* works */
@@ -1447,7 +1449,7 @@ review-anti-patterns/ …</pre>
     display: block;
     border-radius: 1.25rem;
     overflow: hidden;
-    border: 1px solid #e4e2dc;
+    border: 1px solid #d7e2e0;
     background: #fff;
     aspect-ratio: 16 / 10;
   }
@@ -1468,23 +1470,23 @@ review-anti-patterns/ …</pre>
     align-items: baseline;
     gap: 1rem;
     flex-wrap: wrap;
-    font-family: "Jost", sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 1.6rem;
     font-weight: 300;
     letter-spacing: 0.02em;
-    color: #1c1c1c;
+    color: #0e2a2b;
   }
   .subhead span {
-    font-family: "Noto Sans JP", sans-serif;
+    font-family: "IBM Plex Sans JP", sans-serif;
     font-size: 13px;
-    color: #6f6f6a;
+    color: #5b6e6e;
     letter-spacing: 0.04em;
   }
   .card {
     display: flex;
     flex-direction: column;
     border-radius: 1.25rem;
-    border: 1px solid #e4e2dc;
+    border: 1px solid #d7e2e0;
     background: rgba(255, 255, 255, 0.82);
     overflow: hidden;
     transition:
@@ -1493,27 +1495,27 @@ review-anti-patterns/ …</pre>
       box-shadow 0.4s;
   }
   .card:hover {
-    border-color: #c9c6be;
+    border-color: #a9c4c0;
     transform: translateY(-4px);
-    box-shadow: 0 24px 48px -32px rgba(28, 28, 28, 0.35);
+    box-shadow: 0 24px 48px -32px rgba(14, 42, 43, 0.35);
   }
   .card-media {
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-bottom: 1px solid #e4e2dc;
-    background: #f1f0ec;
+    border-bottom: 1px solid #d7e2e0;
+    background: #e8efee;
   }
   .card-media--code {
     display: flex;
     align-items: center;
     padding: 1.5rem;
-    background: #1c1c1c;
+    background: #0e2a2b;
   }
   .card-media--code pre {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     line-height: 1.7;
-    color: #d6d3cb;
+    color: #cfe0dd;
     white-space: pre;
     overflow: hidden;
   }
@@ -1526,7 +1528,7 @@ review-anti-patterns/ …</pre>
     align-items: center;
     gap: 1.25rem;
     padding: 1.25rem 0.25rem;
-    border-bottom: 1px solid #e4e2dc;
+    border-bottom: 1px solid #d7e2e0;
     transition: background 0.3s;
   }
   .archive-year {
@@ -1556,7 +1558,7 @@ review-anti-patterns/ …</pre>
     object-fit: cover;
     object-position: top left;
     border-radius: 0.5rem;
-    border: 1px solid #e4e2dc;
+    border: 1px solid #d7e2e0;
   }
 
   /* links & contact */
@@ -1565,9 +1567,9 @@ review-anti-patterns/ …</pre>
     justify-content: space-between;
     align-items: center;
     padding: 1.4rem 0.25rem;
-    border-bottom: 1px solid #e4e2dc;
+    border-bottom: 1px solid #d7e2e0;
     font-size: 15px;
-    color: #1c1c1c;
+    color: #0e2a2b;
     transition:
       color 0.2s,
       padding 0.3s;
@@ -1578,7 +1580,7 @@ review-anti-patterns/ …</pre>
     }
   }
   .link-row:hover {
-    color: #00897b;
+    color: #00796b;
     padding-left: 0.75rem;
   }
   .mail-button {
@@ -1587,7 +1589,7 @@ review-anti-patterns/ …</pre>
     gap: 2.5rem;
     padding: 1.1rem 2rem;
     border-radius: 999px;
-    background: #1c1c1c;
+    background: #0e2a2b;
     color: #fff;
     font-size: 15px;
     letter-spacing: 0.06em;
@@ -1596,7 +1598,7 @@ review-anti-patterns/ …</pre>
       gap 0.3s;
   }
   .mail-button:hover {
-    background: #00897b;
+    background: #00796b;
     gap: 3rem;
   }
 
@@ -1830,7 +1832,7 @@ review-anti-patterns/ …</pre>
       uAlpha: { value: 0.85 },
       uSize: { value: 2.4 },
       uPR: { value: renderer.getPixelRatio() },
-      uInk: { value: new THREE.Color("#2a2a28") },
+      uInk: { value: new THREE.Color("#0e2a2b") },
       uAccent: { value: new THREE.Color("#00897b") },
     };
 
@@ -1884,7 +1886,7 @@ review-anti-patterns/ …</pre>
         void main(){
           float d=length(gl_PointCoord-0.5);
           if(d>0.5) discard;
-          vec3 col=mix(uInk,uAccent,step(0.86,vSeed));
+          vec3 col=mix(uInk,uAccent,step(0.72,vSeed));
           // 奥の粒子ほど淡く
           float a=uAlpha*(1.0-vDepth*0.65)*smoothstep(0.5,0.3,d);
           gl_FragColor=vec4(col,a);
