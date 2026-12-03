@@ -137,7 +137,8 @@
                 class="lg:col-span-7 reveal space-y-6 text-base leading-loose text-ink/85"
               >
                 <p>
-                  2016 年にエンジニアとしてのキャリアを始めて 10
+                  2016 年にエンジニアとしてのキャリアを始めて
+                  <span data-career-years>10</span>
                   年。フロントエンドとバックエンドを中心に、Web
                   サービスの設計と開発に携わってきました。広告運用、インフルエンサーマーケティング、EC
                   レコメンドなど、マーケティング領域のプロダクト経験も豊富です。
@@ -160,7 +161,7 @@
               >
                 <div class="stat">
                   <dt>Experience</dt>
-                  <dd><span>10</span>年</dd>
+                  <dd><span data-career-years>10</span>年</dd>
                 </div>
                 <div class="stat">
                   <dt>Tech Lead</dt>
@@ -173,8 +174,14 @@
               </dl>
             </div>
 
+            <div class="mt-24 flex items-center justify-between gap-4 reveal">
+              <p class="eyebrow">Skills &amp; Stack</p>
+              <p class="flex items-center gap-2 font-mono text-xs text-mute">
+                <span class="chip-key"></span>実務での主力
+              </p>
+            </div>
             <div
-              class="mt-24 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden"
+              class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden"
             >
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">01</p>
@@ -189,9 +196,13 @@
                   による画面の設計と実装。型安全で、長く保守しやすい UI
                   を組み立てます。
                 </p>
-                <p class="tech">
-                  TypeScript · React · Next.js · Remix · Vue.js
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">TypeScript</li>
+                  <li class="is-core">React</li>
+                  <li class="is-core">Next.js</li>
+                  <li>Remix</li>
+                  <li>Vue.js</li>
+                </ul>
               </div>
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">02</p>
@@ -205,9 +216,16 @@
                   API
                   の設計から実装・運用まで。決済や外部サービスとの連携を含む業務システムの開発経験が豊富です。
                 </p>
-                <p class="tech">
-                  Nest.js · tRPC · Hono · Ruby on Rails · Go · Python · GraphQL
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">Nest.js</li>
+                  <li>tRPC</li>
+                  <li>Hono</li>
+                  <li class="is-core">Ruby on Rails</li>
+                  <li>Go</li>
+                  <li>Python</li>
+                  <li>GraphQL</li>
+                  <li>Stripe API</li>
+                </ul>
               </div>
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">03</p>
@@ -221,9 +239,14 @@
                   AWS / GCP 上のコンテナ基盤の構築と、Terraform による
                   IaC。インフラエンジニアとしての担当も可能です。
                 </p>
-                <p class="tech">
-                  AWS · AWS ECS · GCP · Terraform · Firebase · Cloudflare
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">AWS</li>
+                  <li class="is-core">AWS ECS</li>
+                  <li class="is-core">GCP</li>
+                  <li class="is-core">Terraform</li>
+                  <li>Firebase</li>
+                  <li>Cloudflare</li>
+                </ul>
               </div>
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">04</p>
@@ -237,9 +260,14 @@
                   LLM
                   を使った分析・提案・エージェント機能を、プロダクトの機能として設計・実装します。
                 </p>
-                <p class="tech">
-                  Vertex AI · Gemini · OpenAI API · Anthropic API · Mastra · MCP
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">Vertex AI</li>
+                  <li>Gemini</li>
+                  <li>OpenAI API</li>
+                  <li>Anthropic API</li>
+                  <li>Mastra</li>
+                  <li>MCP</li>
+                </ul>
               </div>
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">05</p>
@@ -253,9 +281,13 @@
                   金融 DWH からはじまり、BigQuery
                   を中心にしたデータパイプラインの設計・開発・運用まで。
                 </p>
-                <p class="tech">
-                  BigQuery · GCP Dataflow · GCP Composer · Python · Oracle
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">BigQuery</li>
+                  <li>GCP Dataflow</li>
+                  <li>GCP Composer</li>
+                  <li>Python</li>
+                  <li>Oracle</li>
+                </ul>
               </div>
               <div class="skill reveal">
                 <p class="font-display text-sm text-mute">06</p>
@@ -270,10 +302,15 @@
                   レコメンド、インフルエンサーマーケティング、AI
                   による広告運用。
                 </p>
-                <p class="tech">
-                  Google Ads API · Meta API · YouTube API · TikTok API · Stripe
-                  API
-                </p>
+                <ul class="chips" aria-label="技術スタック">
+                  <li class="is-core">Google Ads API</li>
+                  <li>Meta API</li>
+                  <li>YouTube API</li>
+                  <li>TikTok API</li>
+                  <li>X Ads API</li>
+                  <li>LINEヤフー広告 API</li>
+                  <li>Marketo</li>
+                </ul>
               </div>
             </div>
             <div
@@ -284,10 +321,14 @@
               >
                 AI-Driven Development
               </p>
-              <p class="text-sm text-mute">
-                Claude Code · Codex · Cursor
-                を開発プロセスに組み込み、スキルとして運用
+              <p class="text-sm text-mute md:flex-1">
+                AI エージェントを開発プロセスに組み込み、スキルとして運用
               </p>
+              <ul class="chips chips--inline" aria-label="技術スタック">
+                <li class="is-core">Claude Code</li>
+                <li>Codex</li>
+                <li>Cursor</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -1203,6 +1244,18 @@ review-anti-patterns/ …</pre>
         </div>
       </footer>
     </div>
+    <script>
+      // 2016.02 からの経験年数を自動で更新する
+      (() => {
+        const start = new Date(2016, 1, 1);
+        const now = new Date();
+        let years = now.getFullYear() - start.getFullYear();
+        if (now.getMonth() < start.getMonth()) years -= 1;
+        document
+          .querySelectorAll("[data-career-years]")
+          .forEach((el) => (el.textContent = String(years)));
+      })();
+    </script>
   </body>
 </html>
 
@@ -1390,6 +1443,39 @@ review-anti-patterns/ …</pre>
     line-height: 1;
     color: #0e2a2b;
     margin-right: 0.2rem;
+  }
+  .chips {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips li,
+  .chip-key {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #d7e2e0;
+    border-radius: 6px;
+    background: #f3f6f6;
+    color: #3d5353;
+  }
+  .chips li.is-core,
+  .chip-key {
+    border-color: rgba(0, 121, 107, 0.35);
+    background: rgba(0, 137, 123, 0.08);
+    color: #00695c;
+  }
+  .chip-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border-radius: 3px;
+  }
+  .chips--inline {
+    margin-top: 0;
   }
   .skill {
     background: rgba(255, 255, 255, 0.78);
