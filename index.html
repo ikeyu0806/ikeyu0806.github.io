@@ -125,7 +125,7 @@
               <h2
                 class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
               >
-                画面からインフラまで、プロダクトを一貫してつくる。
+                画面からインフラまで、<br />プロダクトを一貫してつくる。
               </h2>
             </div>
             <div class="mt-14 grid lg:grid-cols-12 gap-12">
@@ -152,7 +152,7 @@
                 </p>
               </div>
               <dl
-                class="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-6 lg:gap-8 reveal"
+                class="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 lg:gap-8 reveal"
               >
                 <div class="stat">
                   <dt>Experience</dt>
@@ -1243,6 +1243,20 @@ review-anti-patterns/ …</pre>
     transform: scaleX(1);
   }
 
+  /* 日本語の見出しを文節の途中で改行しない (対応ブラウザのみ) */
+  h1,
+  h2,
+  h3,
+  .section-head h2 {
+    word-break: auto-phrase;
+  }
+  @media (max-width: 639px) {
+    .section-head h2 {
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+  }
+
   .eyebrow {
     font-family: "Jost", sans-serif;
     font-size: 12px;
@@ -1364,10 +1378,13 @@ review-anti-patterns/ …</pre>
     font-size: 14px;
     color: #6f6f6a;
   }
+  .stat dd {
+    white-space: nowrap;
+  }
   .stat dd span {
     font-family: "Jost", sans-serif;
     font-weight: 300;
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-size: clamp(1.75rem, 4vw, 3.4rem);
     line-height: 1;
     color: #1c1c1c;
     margin-right: 0.2rem;
@@ -1888,12 +1905,12 @@ review-anti-patterns/ …</pre>
       "hero-about": {
         shape: 1,
         d: [0.8, -0.55, 0.75, 0.3],
-        m: [0.3, 0.6, 0.45, 0.18],
+        m: [0.55, -0.7, 0.45, 0.18],
       },
       projects: {
         shape: 2,
         d: [0.78, 0, 0.82, 0.4],
-        m: [0.7, 0.5, 0.4, 0.2],
+        m: [0.95, 0.45, 0.36, 0.16],
       },
       private_works: {
         shape: 3,
@@ -1903,7 +1920,7 @@ review-anti-patterns/ …</pre>
       links: {
         shape: 1,
         d: [0.72, -0.2, 0.8, 0.35],
-        m: [0.3, 0.6, 0.45, 0.18],
+        m: [0.55, -0.7, 0.45, 0.18],
       },
       contact: { shape: 0, d: [0.55, 0, 0.8, 0.55], m: [0.3, 0.5, 0.45, 0.3] },
     };
