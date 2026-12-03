@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>ポートフォリオ - Yuki Ikegaya / 池谷祐貴</title>
+    <meta
+      name="description"
+      content="池谷祐貴のポートフォリオ。Web・マーケティング領域のシステム開発、クラウドインフラ、データ基盤を得意とするソフトウェアエンジニアです。"
+    />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,1508 +16,1152 @@
         theme: {
           extend: {
             colors: {
-              charcoal: "#3A3A3A",
-              teal: "#009688",
-              mustard: "#FFC107",
+              ink: "#1c1c1c",
+              mute: "#6f6f6a",
+              line: "#e4e2dc",
+              paper: "#f8f7f4",
+              teal: "#00897b",
+            },
+            fontFamily: {
+              sans: ['"Noto Sans JP"', "system-ui", "sans-serif"],
+              display: ['"Jost"', '"Noto Sans JP"', "sans-serif"],
             },
           },
         },
       };
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-charcoal font-roboto">
+  <body class="bg-paper text-ink font-sans antialiased">
     <div
       id="three-bg"
-      class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"
+      class="fixed inset-0 -z-0 pointer-events-none"
+      aria-hidden="true"
     ></div>
 
     <div class="relative z-10">
       <header
-        class="py-6 bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50"
+        id="site-header"
+        class="fixed top-0 inset-x-0 z-50 transition-colors duration-300"
       >
-        <div class="container mx-auto flex justify-between items-center px-4">
-          <nav>
-            <ul class="flex space-x-6">
-              <li>
-                <a
-                  href="#hero-about"
-                  class="text-charcoal hover:text-teal transition-colors font-medium"
-                  >About me</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#projects"
-                  class="text-charcoal hover:text-teal transition-colors font-medium"
-                  >Business history</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#private_works"
-                  class="text-charcoal hover:text-teal transition-colors font-medium"
-                  >Private Works</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#links"
-                  class="text-charcoal hover:text-teal transition-colors font-medium"
-                  >Links</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  class="text-charcoal hover:text-teal transition-colors font-medium"
-                  >Contact</a
-                >
-              </li>
+        <div
+          class="mx-auto max-w-6xl px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-6"
+        >
+          <a
+            href="#top"
+            class="hidden sm:block font-display text-lg tracking-[0.08em] text-ink"
+            >Yuki Ikegaya</a
+          >
+          <nav class="overflow-x-auto">
+            <ul
+              class="flex gap-4 md:gap-8 font-display text-[11px] md:text-[13px] uppercase tracking-[0.12em] md:tracking-[0.18em] text-mute whitespace-nowrap"
+            >
+              <li><a href="#hero-about" class="nav-link">About</a></li>
+              <li><a href="#projects" class="nav-link">Experience</a></li>
+              <li><a href="#private_works" class="nav-link">Works</a></li>
+              <li><a href="#links" class="nav-link">Links</a></li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
           </nav>
         </div>
       </header>
 
-      <section
-        id="hero-about"
-        class="relative min-h-screen flex items-center pt-12 pb-12 overflow-hidden"
-      >
-        <div class="container mx-auto px-4 z-10">
+      <main>
+        <section id="top" class="relative min-h-[100svh] flex flex-col">
           <div
-            class="flex flex-col lg:flex-row items-stretch justify-between gap-8"
+            class="mx-auto w-full max-w-6xl px-5 md:px-8 flex-1 flex items-start lg:items-center pt-28 lg:pt-20"
           >
-            <div class="lg:w-1/2 flex section-hidden">
-              <div
-                class="bg-white/60 backdrop-blur-md border border-white/80 shadow-2xl rounded-2xl p-6 md:p-8 flex flex-col justify-center w-full"
+            <div class="lg:w-[56%] hero-in">
+              <p class="eyebrow flex items-center gap-4">
+                <span class="inline-block w-10 h-px bg-ink/40"></span>Software
+                Engineer
+              </p>
+              <h1
+                class="mt-6 font-display font-light text-[3.4rem] leading-none sm:text-7xl lg:text-[6.5rem] tracking-[-0.01em] text-ink"
               >
-                <h2
-                  class="text-5xl md:text-6xl font-bold mb-6 text-charcoal tracking-tight"
-                >
-                  Yuki Ikegaya
-                </h2>
-                <p
-                  class="text-xl md:text-2xl font-bold text-teal mb-4 leading-relaxed"
-                >
-                  Webサービスとデータ基盤の開発が得意な<br
-                    class="hidden md:block"
-                  />ソフトウェアエンジニア
-                </p>
-                <p
-                  class="text-base md:text-lg text-charcoal/80 leading-relaxed mb-8"
-                >
-                  システム設計から実装、データ基盤の構築まで幅広く対応可能です。<br />
-                  モダンな技術を用いたフロントエンド開発から、堅牢なバックエンド実装、<br
-                    class="hidden lg:block"
-                  />クラウドインフラの構築まで一貫して手掛けます。<br />
-                  また、最新のAI技術を開発プロセスに組み込み、迅速かつ高品質なプロダクト開発を実現します。
-                </p>
+                Yuki<br />Ikegaya
+              </h1>
+              <p class="mt-4 text-sm tracking-[0.3em] text-mute">池谷 祐貴</p>
+              <p
+                class="mt-10 text-[1.15rem] sm:text-2xl md:text-3xl font-medium leading-[1.6] md:leading-[1.55] text-ink"
+              >
+                マーケティング領域のプロダクトを、<br />Web からデータ基盤まで。
+              </p>
+              <ul
+                class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-display text-[13px] uppercase tracking-[0.18em] text-mute"
+              >
+                <li>Web</li>
+                <li class="text-line" aria-hidden="true">/</li>
+                <li>Marketing</li>
+                <li class="text-line" aria-hidden="true">/</li>
+                <li>Infrastructure</li>
+                <li class="text-line" aria-hidden="true">/</li>
+                <li>Data Platform</li>
+              </ul>
+            </div>
+          </div>
+          <a
+            href="#hero-about"
+            class="scroll-cue hidden md:flex mx-auto mb-8 font-display text-[11px] uppercase tracking-[0.3em] text-mute"
+          >
+            Scroll<span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </section>
 
-                <div class="flex gap-4">
-                  <a
-                    href="#projects"
-                    class="bg-charcoal text-white py-3 px-8 rounded-full hover:bg-charcoal/80 transition-colors font-medium shadow-lg text-center"
-                  >
-                    View Business History
-                  </a>
-                </div>
+        <section id="hero-about" class="section">
+          <div class="section-inner">
+            <div class="section-head reveal">
+              <p class="eyebrow">
+                <span class="font-display text-ink">01</span
+                ><span class="mx-3 text-line">—</span>About
+              </p>
+              <h2
+                class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
+              >
+                Web とマーケティングを、仕組みから支える。
+              </h2>
+            </div>
+            <div class="mt-14 grid lg:grid-cols-12 gap-12">
+              <div
+                class="lg:col-span-7 reveal space-y-6 text-[15px] md:text-base leading-loose text-ink/85"
+              >
+                <p>
+                  2016 年にエンジニアとしてのキャリアを始めて 10 年。EC
+                  レコメンド、インフルエンサーマーケティング、AI
+                  による広告運用と、マーケティング領域のプロダクト開発に長く携わってきました。
+                </p>
+                <p>
+                  広告・SNS 媒体 API との連携から、BigQuery / Dataflow
+                  によるデータ基盤、AWS / GCP と Terraform
+                  によるクラウドインフラまで、プロダクトを動かす仕組みを一通り設計・実装します。2020
+                  年以降は多くのプロジェクトでテックリードを務めてきました。
+                </p>
+                <p>
+                  最近は AI
+                  エージェントを開発プロセスに組み込み、少人数でも速く、質の高い開発ができる体制づくりに取り組んでいます。
+                </p>
               </div>
+              <dl
+                class="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-6 lg:gap-8 reveal"
+              >
+                <div class="stat">
+                  <dt>Experience</dt>
+                  <dd><span>10</span>年</dd>
+                </div>
+                <div class="stat">
+                  <dt>Tech Lead</dt>
+                  <dd><span>2020</span>年〜</dd>
+                </div>
+                <div class="stat">
+                  <dt>Companies</dt>
+                  <dd><span>8</span>社</dd>
+                </div>
+              </dl>
             </div>
 
             <div
-              class="lg:w-1/2 flex section-hidden"
-              style="transition-delay: 0.2s"
+              class="mt-24 grid sm:grid-cols-2 gap-px bg-line border border-line rounded-2xl overflow-hidden"
             >
-              <div
-                class="bg-white/60 backdrop-blur-md border border-white/80 shadow-2xl rounded-2xl p-6 md:p-8 w-full flex flex-col justify-center"
-              >
+              <div class="skill reveal">
+                <p class="font-display text-sm text-mute">01</p>
                 <h3
-                  class="text-xl font-bold text-charcoal mb-6 border-b border-gray-300/50 pb-3"
+                  class="mt-3 font-display text-2xl font-light tracking-wide text-ink"
                 >
-                  Technical Skills
+                  Web Application
                 </h3>
-
-                <div class="space-y-6">
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      Frontend
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vue.js</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      Backend & Languages
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Nest.js</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Python</span
-                      >
-                      <span
-                        class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Go</span
-                      >
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      Fullstack & API Layer
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Next.js</span
-                      >
-                      <span
-                        class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Ruby on Rails</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >tRPC</span
-                      >
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      Infrastructure
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >AWS</span
-                      >
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >AWS ECS</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >GCP</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >BigQuery</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >GCP Dataflow</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >GCP Composer</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Terraform</span
-                      >
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      AI Integration & Solutions
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vertex AI</span
-                      >
-                      <span
-                        class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >OpenAI API</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Anthropic API</span
-                      >
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4
-                      class="text-xs text-gray-500 mb-3 font-bold uppercase tracking-wider"
-                    >
-                      AI Driven Development
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                      <span
-                        class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >ClaudeCode</span
-                      >
-                      <span
-                        class="bg-teal-50 text-teal-700 border border-teal-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Codex</span
-                      >
-                      <span
-                        class="bg-gray-100 text-gray-800 border border-gray-300 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cursor</span
-                      >
-                    </div>
-                  </div>
-                </div>
+                <p class="mt-1 text-sm text-mute">Web アプリケーション開発</p>
+                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                  フロントエンドからバックエンド API
+                  まで。型安全な設計と、運用しやすいコードを重視します。
+                </p>
+                <p class="tech">
+                  TypeScript · React · Next.js · Vue.js · Nest.js · tRPC · Hono
+                  · Ruby on Rails · Go · Python
+                </p>
+              </div>
+              <div class="skill reveal">
+                <p class="font-display text-sm text-mute">02</p>
+                <h3
+                  class="mt-3 font-display text-2xl font-light tracking-wide text-ink"
+                >
+                  Marketing Domain
+                </h3>
+                <p class="mt-1 text-sm text-mute">マーケティング領域</p>
+                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                  広告・SNS 媒体 API との連携、EC
+                  レコメンド、インフルエンサーマーケティング、AI
+                  による広告運用。
+                </p>
+                <p class="tech">
+                  Google Ads API · Meta API · YouTube API · TikTok API · Stripe
+                  API
+                </p>
+              </div>
+              <div class="skill reveal">
+                <p class="font-display text-sm text-mute">03</p>
+                <h3
+                  class="mt-3 font-display text-2xl font-light tracking-wide text-ink"
+                >
+                  Infrastructure
+                </h3>
+                <p class="mt-1 text-sm text-mute">クラウドインフラ</p>
+                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                  コンテナ基盤の構築と IaC
+                  による管理。ステージングから本番までの運用を見据えて設計します。
+                </p>
+                <p class="tech">
+                  AWS · AWS ECS · GCP · Terraform · Firebase · Cloudflare
+                </p>
+              </div>
+              <div class="skill reveal">
+                <p class="font-display text-sm text-mute">04</p>
+                <h3
+                  class="mt-3 font-display text-2xl font-light tracking-wide text-ink"
+                >
+                  Data Platform
+                </h3>
+                <p class="mt-1 text-sm text-mute">データ基盤</p>
+                <p class="mt-4 text-[15px] leading-relaxed text-ink/80">
+                  金融 DWH からはじまり、BigQuery
+                  を中心にしたデータパイプラインの設計・開発・運用まで。
+                </p>
+                <p class="tech">
+                  BigQuery · GCP Dataflow · GCP Composer · Python · Oracle
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="py-20">
-        <div class="container mx-auto px-4 max-w-6xl section-hidden">
-          <div
-            class="bg-white/40 backdrop-blur-md border border-white/60 shadow-xl rounded-2xl p-6 md:p-10"
-          >
-            <h2 class="text-3xl font-semibold mb-12 text-charcoal text-center">
-              Business history
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
+            <div
+              class="mt-6 rounded-2xl border border-line bg-white/70 px-6 py-5 md:px-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-10 reveal"
+            >
+              <p
+                class="font-display text-sm uppercase tracking-[0.18em] text-ink shrink-0"
               >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2025/09 ~ 現在
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+                AI
+              </p>
+              <p class="text-sm text-mute md:flex-1">
+                Vertex AI · Gemini · OpenAI API · Anthropic API · Mastra
+              </p>
+              <p class="text-sm text-mute">Claude Code · Codex · Cursor</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="section">
+          <div class="section-inner">
+            <div class="section-head reveal">
+              <p class="eyebrow">
+                <span class="font-display text-ink">02</span
+                ><span class="mx-3 text-line">—</span>Experience
+              </p>
+              <h2
+                class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
+              >
+                職歴
+              </h2>
+            </div>
+            <ol class="timeline mt-14">
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2025.09</span><span class="timeline-dash"></span
+                  ><span>現在</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Marketing / AI</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社LegalOn Technologies
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    AIによる広告運用サービス、およびAI文書レビューサービスの開発に従事。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    AI による広告運用サービス、および AI
+                    文書レビューサービスの開発に従事。
+                  </p>
+                  <p class="tech">
+                    Next.js · Nest.js · tRPC · Vertex AI · Stripe API · Google
+                    Ads API
                   </p>
                 </div>
-                <div
-                  class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <span
-                    class="bg-gray-50 text-gray-800 border border-gray-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Next.js</span
-                  >
-                  <span
-                    class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Nest.js</span
-                  >
-                  <span
-                    class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >tRPC</span
-                  >
-                  <span
-                    class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >VertexAI</span
-                  >
-                  <span
-                    class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Stripe API</span
-                  >
-                  <span
-                    class="bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Google Ads API</span
-                  >
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2024.04</span><span class="timeline-dash"></span
+                  ><span>2025.09</span>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2024/04 ~ 2025/09
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Marketing / Data Platform</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     UUUM株式会社
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    インフルエンサーマーケティングWebサービス、および社内データ基盤の開発を担当。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    インフルエンサーマーケティング Web
+                    サービス、および社内データ基盤の開発を担当。
+                  </p>
+                  <p class="tech">
+                    Ruby on Rails · React · Python · BigQuery · GCP Dataflow ·
+                    GCP Composer · YouTube API · Meta API · TikTok API
                   </p>
                 </div>
-                <div
-                  class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <span
-                    class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Ruby on Rails</span
-                  >
-                  <span
-                    class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >React</span
-                  >
-                  <span
-                    class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Python</span
-                  >
-                  <span
-                    class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >BigQuery</span
-                  >
-                  <span
-                    class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >GCP Dataflow</span
-                  >
-                  <span
-                    class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >GCP Composer</span
-                  >
-                  <span
-                    class="bg-red-50 text-red-700 border border-red-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >YouTube API</span
-                  >
-                  <span
-                    class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Meta API</span
-                  >
-                  <span
-                    class="bg-gray-900 text-white border border-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >TikTok API</span
-                  >
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2023.05</span><span class="timeline-dash"></span
+                  ><span>2024.03</span>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2023/05 ~ 2024/03
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Backend</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社HIKKY
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    VRプラットフォームのバックエンドAPI、および社内管理画面の開発に従事。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    VR プラットフォームのバックエンド
+                    API、および社内管理画面の開発に従事。
                   </p>
-                </div>
-                <div
-                  class="flex flex-col gap-3 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <div class="flex flex-wrap gap-1.5">
-                    <span
-                      class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Go</span
-                    >
-                    <span
-                      class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Vue.js</span
-                    >
-                  </div>
-                  <div>
+                  <p class="tech">Go · Vue.js</p>
+                  <div class="mt-4">
                     <a
                       href="https://cloud.vket.com/"
                       target="_blank"
-                      class="inline-block bg-white text-teal border border-teal text-xs font-medium py-1.5 px-5 rounded-full hover:bg-teal hover:text-white transition-all text-center shadow-sm"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Service<span aria-hidden="true">↗</span></a
                     >
-                      Details
-                    </a>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2020/06 ~ 2022/12
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2020.06</span><span class="timeline-dash"></span
+                  ><span>2022.12</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Healthcare / Payment</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社グッドサイクルシステム
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
                     オンライン服薬指導システム、および社内決済基盤システムの新規開発を担当。
                   </p>
-                </div>
-                <div
-                  class="flex flex-col gap-3 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <div class="flex flex-wrap gap-1.5">
-                    <span
-                      class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Ruby on Rails</span
-                    >
-                    <span
-                      class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >React</span
-                    >
-                    <span
-                      class="bg-orange-50 text-orange-700 border border-orange-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >AWS ECS</span
-                    >
-                    <span
-                      class="bg-orange-50 text-orange-700 border border-orange-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Terraform</span
-                    >
-                  </div>
-                  <div>
+                  <p class="tech">
+                    Ruby on Rails · React · AWS ECS · Terraform
+                  </p>
+                  <div class="mt-4">
                     <a
                       href="https://www.goodcycle.net/service-list/videocall/"
                       target="_blank"
-                      class="inline-block bg-white text-teal border border-teal text-xs font-medium py-1.5 px-5 rounded-full hover:bg-teal hover:text-white transition-all text-center shadow-sm"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Service<span aria-hidden="true">↗</span></a
                     >
-                      Details
-                    </a>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2020/02 ~ 2020/05
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2020.02</span><span class="timeline-dash"></span
+                  ><span>2020.05</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Media</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社PLAY
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    動画配信CMSの開発に従事。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    動画配信 CMS の開発に従事。
                   </p>
-                </div>
-                <div
-                  class="flex flex-col gap-3 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <div class="flex flex-wrap gap-1.5">
-                    <span
-                      class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Ruby on Rails</span
-                    >
-                    <span
-                      class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >React</span
-                    >
-                  </div>
-                  <div>
+                  <p class="tech">Ruby on Rails · React</p>
+                  <div class="mt-4">
                     <a
                       href="https://play.jp/products/"
                       target="_blank"
-                      class="inline-block bg-white text-teal border border-teal text-xs font-medium py-1.5 px-5 rounded-full hover:bg-teal hover:text-white transition-all text-center shadow-sm"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Service<span aria-hidden="true">↗</span></a
                     >
-                      Details
-                    </a>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2019/05 ~ 2020/02
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2019.05</span><span class="timeline-dash"></span
+                  ><span>2020.02</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">SaaS</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     クービック株式会社
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    SaaS型予約システム（現: STORES 予約）の開発を担当。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    SaaS 型予約システム（現: STORES 予約）の開発を担当。
                   </p>
-                </div>
-                <div
-                  class="flex flex-col gap-3 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <div class="flex flex-wrap gap-1.5">
-                    <span
-                      class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Ruby on Rails</span
-                    >
-                    <span
-                      class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >React</span
-                    >
-                  </div>
-                  <div>
+                  <p class="tech">Ruby on Rails · React</p>
+                  <div class="mt-4">
                     <a
                       href="https://stores.fun/reserve"
                       target="_blank"
-                      class="inline-block bg-white text-teal border border-teal text-xs font-medium py-1.5 px-5 rounded-full hover:bg-teal hover:text-white transition-all text-center shadow-sm"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Service<span aria-hidden="true">↗</span></a
                     >
-                      Details
-                    </a>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2018/10 ~ 2019/04
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2018.10</span><span class="timeline-dash"></span
+                  ><span>2019.04</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Marketing / EC</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     ナビプラス株式会社
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                    EC向けレコメンドシステム（NaviPlusレコマンド）の開発に従事。
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
+                    EC
+                    向けレコメンドシステム（NaviPlusレコマンド）の開発に従事。
                   </p>
-                </div>
-                <div
-                  class="flex flex-col gap-3 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <div class="flex flex-wrap gap-1.5">
-                    <span
-                      class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                      >Ruby on Rails</span
-                    >
-                  </div>
-                  <div>
+                  <p class="tech">Ruby on Rails</p>
+                  <div class="mt-4">
                     <a
                       href="https://www.naviplus.co.jp/recommend.html"
                       target="_blank"
-                      class="inline-block bg-white text-teal border border-teal text-xs font-medium py-1.5 px-5 rounded-full hover:bg-teal hover:text-white transition-all text-center shadow-sm"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Service<span aria-hidden="true">↗</span></a
                     >
-                      Details
-                    </a>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="text-xs text-gray-400 mb-1 font-medium">
-                    2016/02 ~ 2018/03
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-800 mb-3">
+              </li>
+              <li class="timeline-item reveal">
+                <div class="timeline-period">
+                  <span>2016.02</span><span class="timeline-dash"></span
+                  ><span>2018.03</span>
+                </div>
+                <div class="timeline-body">
+                  <p class="eyebrow mb-2">Finance / Data</p>
+                  <h3 class="text-lg md:text-xl font-medium text-ink">
                     株式会社フュージョントラスト・システム
                   </h3>
-                  <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  <p class="mt-2 text-[15px] leading-relaxed text-mute">
                     金融データウェアハウス（DWH）の開発に従事。
                   </p>
+                  <p class="tech">Oracle</p>
                 </div>
-                <div
-                  class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-gray-50"
-                >
-                  <span
-                    class="bg-gray-50 text-gray-800 border border-gray-200 text-[11px] font-semibold px-2 py-0.5 rounded"
-                    >Oracle</span
-                  >
-                </div>
-              </div>
-            </div>
+              </li>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="private_works" class="py-20">
-        <div class="container mx-auto max-w-6xl px-4 section-hidden">
-          <div
-            class="bg-white/40 backdrop-blur-md border border-white/60 shadow-xl rounded-2xl p-6 md:p-10 text-center"
-          >
-            <h2 class="text-3xl font-semibold text-charcoal mb-12">
-              Private Works
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
+        <section id="private_works" class="section">
+          <div class="section-inner">
+            <div class="section-head reveal">
+              <p class="eyebrow">
+                <span class="font-display text-ink">03</span
+                ><span class="mx-3 text-line">—</span>Works
+              </p>
+              <h2
+                class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
               >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      SquareEight
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      ノーコードWebページ作成サービス
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Ruby on Rails</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >AWS ECS</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Terraform</span
-                      >
-                    </div>
-                    <img
-                      src="img/square_eight_demo2.png"
-                      alt="chat app screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
+                個人開発
+              </h2>
+            </div>
+
+            <div class="mt-14 space-y-20 md:space-y-28">
+              <article class="featured reveal">
+                <a
+                  href="https://shoryaku.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="featured-media"
+                >
+                  <img
+                    src="img/shoryaku.png"
+                    alt="商略AIのトップページ。分析と改善提案の画面"
+                    width="2684"
+                    height="1410"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="featured-body">
+                  <p class="eyebrow">
+                    <span class="font-display text-ink">01</span
+                    ><span class="mx-3 text-line">/</span>Marketing × AI
+                  </p>
+                  <h3
+                    class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
+                  >
+                    商略AI
+                  </h3>
+                  <p class="mt-5 text-[15px] leading-loose text-mute">
+                    スモールビジネス向けの AI マーケティング支援サービス。Google
+                    広告・Meta 広告・Google Analytics・Search Console・Instagram
+                    のデータと、商材・顧客・予算といった事業情報を AI
+                    が読み取り、次に取り組む施策を優先順位と根拠つきで提案します。
+                  </p>
+                  <p class="tech">
+                    React · Vite · Hono · Firebase · Gemini · Stripe
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-6">
+                    <a
+                      href="https://shoryaku.net/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Website<span aria-hidden="true">↗</span></a
+                    >
                   </div>
                 </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/SquareEight"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
+              </article>
+              <article class="featured reveal">
+                <a
+                  href="https://github.com/ikeyu0806/SquareEight"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="featured-media lg:order-2"
+                >
+                  <img
+                    src="img/square_eight_demo2.png"
+                    alt="SquareEightの店舗情報登録画面"
+                    width="2462"
+                    height="1156"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="featured-body">
+                  <p class="eyebrow">
+                    <span class="font-display text-ink">02</span
+                    ><span class="mx-3 text-line">/</span>Marketing × SaaS
+                  </p>
+                  <h3
+                    class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
                   >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Vue.js(Nuxt)で作成した自作カレンダーサービス
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Go</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vue.js</span
-                      >
-                    </div>
-                    <img
-                      src="img/vue_calendar.png"
-                      alt="calendar app screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
+                    SquareEight
+                  </h3>
+                  <p class="mt-5 text-[15px] leading-loose text-mute">
+                    予約・回数券・月額サブスク・EC・アンケート・顧客管理・LINE
+                    公式アカウント連携まで、スモールビジネスの運営に必要な機能をまとめた
+                    Web サービス。個人で有償運営したのち、OSS
+                    として公開しています。
+                  </p>
+                  <p class="tech">
+                    Ruby on Rails · Next.js · TypeScript · PostgreSQL · Redis ·
+                    AWS ECS · Terraform
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-6">
+                    <a
+                      href="https://github.com/ikeyu0806/SquareEight"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-link"
+                      >Source Code<span aria-hidden="true">↗</span></a
+                    >
                   </div>
                 </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/vue-calendar"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
+              </article>
+            </div>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      自作ブログサービス
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      NuxtとPython FastAPIで作成したブログサービス
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Python</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vue.js</span
-                      >
-                    </div>
-                    <img
-                      src="img/blog_app.png"
-                      alt="blog app screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
+            <div class="mt-28">
+              <h3 class="subhead reveal">
+                Products &amp; AI<span>プロダクト・AI ツール</span>
+              </h3>
+              <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a
+                  href="https://github.com/ikeyu0806/development-skills"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media card-media--code" aria-hidden="true">
+                    <pre><span class="text-teal">$</span> ls skills/
+fix-ci/          create-review-pr/
+gcp-hosting-debug/
+google-ads-api-dev/
+prepare-pr-for-merge/
+review-anti-patterns/ …</pre>
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/blog-app-frontend"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Mastraで開発した食事のレコメンドAI
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                    </div>
-                    <img
-                      src="img/recipe_agent.png"
-                      alt="receipe ai screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      development-skills
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      開発用 AI エージェントのスキル集
+                    </p>
+                    <p class="mt-3 text-sm leading-relaxed text-mute">
+                      Claude Code・Codex・Cursor
+                      で共通して使うスキルを管理するリポジトリ。CI の修正、PR
+                      の準備、Google Ads API の開発、GCP
+                      ホスティングの調査などの手順をスキルにして、日々の開発に組み込んでいます。
+                    </p>
+                    <p class="tech">Shell · Claude Code · Codex · Cursor</p>
+                    <p class="mt-5 text-link">
+                      Source Code<span aria-hidden="true">↗</span>
+                    </p>
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/meal-recommendation-ai"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Unityで開発した3Dアクションゲーム
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-gray-50 text-gray-700 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Unity</span
-                      >
-                    </div>
-                    <img
-                      src="img/UnityChanSnowBallFight.png"
-                      alt="pocket organize screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/UnityChanSnowBallFight"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Pocketにクリップした記事を整理するサービス
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Go</span
-                      >
-                      <span
-                        class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vue.js</span
-                      >
-                    </div>
-                    <img
-                      src="img/pocket_organize.png"
-                      alt="pocket organize screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/pocket-organize-app"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Mastraで開発したMCPサーバー
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                    </div>
-                    <img
-                      src="img/mastra_mcp.png"
-                      alt="receipe ai screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/mastra-mcp"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      RemixとNest.jsで開発した目標管理サービス
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Nest.js</span
-                      >
-                    </div>
-                    <img
-                      src="img/grownote.png"
-                      alt="receipe ai screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/GrowNote"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      freee APIを使った経理チェックサービス
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >T3 Stack</span
-                      >
-                    </div>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/freee-audit-tool"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
                       src="img/freee-audit-tool.png"
-                      alt="receipe ai screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://github.com/ikeyu0806/freee-audit-tool"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Source Code
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Three.jsを使って作ったテトリスエフェクト風タイピングゲーム
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="flex flex-wrap justify-center gap-1.5 mb-4">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                    </div>
-                    <img
-                      src="img/NullSpaceTyping.png"
-                      alt="typing-game"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://nullspace-typing.net/"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Play
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">商略AI</h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      AIマーケティング分析サービス
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                    </div>
-                    <img
-                      src="img/shoryaku.png"
-                      alt="shoryaku app screenshot"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
-                  </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://shoryaku.net/"
-                    target="_blank"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Link
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">退去AI</h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      賃貸退去時のトラブル解消AIサービス
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Hono</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Firebase</span
-                      >
-                      <span
-                        class="bg-violet-50 text-violet-700 border border-violet-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Gemini</span
-                      >
-                    </div>
-                    <img
-                      src="img/taikyo-ai.jpg"
-                      alt="退去AIのトップ。見出し「その退去費用、根拠を聞けますか。」と請求確認の例"
-                      width="1600"
-                      height="610"
+                      alt="freee経理チェックの画面"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://taikyoai.web.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Link
-                  </a>
-                </footer>
-              </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      freee 経理チェック
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      freee API を使った経理チェックサービス
+                    </p>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      TraceEffect
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      Three.jsとBlenderで作ったシューティングゲーム
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Workers</span
-                      >
-                    </div>
+                    <p class="tech">T3 Stack</p>
+                    <p class="mt-5 text-link">
+                      Source Code<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/mastra-mcp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
+                    <img
+                      src="img/mastra_mcp.png"
+                      alt="MastraのMCPサーバーの画面"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      Mastra MCP Server
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Mastra で開発した MCP サーバー
+                    </p>
+
+                    <p class="tech">TypeScript · Mastra</p>
+                    <p class="mt-5 text-link">
+                      Source Code<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/meal-recommendation-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
+                    <img
+                      src="img/recipe_agent.png"
+                      alt="食事のレコメンドAIの画面"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      食事のレコメンド AI
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Mastra で開発した食事のレコメンド AI エージェント
+                    </p>
+
+                    <p class="tech">TypeScript · Mastra</p>
+                    <p class="mt-5 text-link">
+                      Source Code<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/GrowNote"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
+                    <img
+                      src="img/grownote.png"
+                      alt="GrowNoteの画面"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">GrowNote</h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Remix と Nest.js で開発した目標管理サービス
+                    </p>
+
+                    <p class="tech">TypeScript · React · Remix · Nest.js</p>
+                    <p class="mt-5 text-link">
+                      Source Code<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-24">
+              <h3 class="subhead reveal">
+                3D &amp; Games<span>Three.js・Blender の作品</span>
+              </h3>
+              <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a
+                  href="https://hyakki-glitch.trace-effect.workers.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
+                    <img
+                      src="img/hyakki-glitch.jpg"
+                      alt="百鬼グリッチのタイトル画面"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">百鬼グリッチ</h4>
+                    <p class="mt-1 text-sm text-mute">
+                      ブラウザで遊べる三人称 3D バトルロイヤル
+                    </p>
+
+                    <p class="tech">Three.js · Blender · Cloudflare Workers</p>
+                    <p class="mt-5 text-link">
+                      Play<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://trace-effect.trace-effect.workers.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
                       src="img/trace-effect.jpg"
                       alt="TraceEffectのタイトル画面。環のある惑星とGAME START"
-                      width="1600"
-                      height="844"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://trace-effect.trace-effect.workers.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Play
-                  </a>
-                </footer>
-              </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">TraceEffect</h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Three.js と Blender で作ったシューティングゲーム
+                    </p>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Three.js Worlds
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      BlenderとThree.jsで作った3Dワールド集
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Pages</span
-                      >
-                    </div>
+                    <p class="tech">Three.js · Blender · TypeScript</p>
+                    <p class="mt-5 text-link">
+                      Play<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://threejs-worlds.pages.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
                       src="img/threejs-worlds.jpg"
-                      alt="ORBITの石造りのギャラリーと水族館・サイバーパンクへのゲート"
-                      width="1410"
-                      height="623"
+                      alt="石造りのギャラリーと水族館・サイバーパンクへのゲート"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://threejs-worlds.pages.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    エントランスへ
-                  </a>
-                </footer>
-              </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      Three.js Worlds
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Blender と Three.js で作った 3D ワールド集
+                    </p>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      3D Model Catalog
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      Blenderで作った3Dモデルカタログ
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Pages</span
-                      >
-                    </div>
-                    <img
-                      src="img/blender-works-catalog.jpg"
-                      alt="3Dモデルカタログのスタイライズド・アップル詳細"
-                      width="1600"
-                      height="1001"
-                      loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
-                    />
+                    <p class="tech">Three.js · Blender · React</p>
+                    <p class="mt-5 text-link">
+                      Website<span aria-hidden="true">↗</span>
+                    </p>
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://blender-works.pages.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Link
-                  </a>
-                </footer>
-              </div>
-
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">cozmori</h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      Three.jsとBlenderで作った<br />バーチャルオフィス
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >TypeScript</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Workers</span
-                      >
-                    </div>
+                </a>
+                <a
+                  href="https://cozmori.trace-effect.workers.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
                       src="img/cozmori.jpg"
                       alt="cozmoriのバーチャルオフィス。銀河が見える部屋と3つの端末"
-                      width="1410"
-                      height="679"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://cozmori.trace-effect.workers.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Link
-                  </a>
-                </footer>
-              </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">cozmori</h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Three.js と Blender で作ったバーチャルオフィス
+                    </p>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      Blender Animation
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      Blenderで作った映像作品集
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >React</span
-                      >
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Pages</span
-                      >
-                    </div>
+                    <p class="tech">Three.js · Blender · Cloudflare Workers</p>
+                    <p class="mt-5 text-link">
+                      Website<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://blender-animation.pages.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
                       src="img/blender-animation-v3.jpg"
                       alt="夕方の雲海の上で情報カードが螺旋に組み上がる映像"
-                      width="720"
-                      height="720"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://blender-animation.pages.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
-                  >
-                    Link
-                  </a>
-                </footer>
-              </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      Blender Animation
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Blender で作った映像作品集
+                    </p>
 
-              <div
-                class="bg-white/90 p-6 rounded-xl shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <header class="mb-4">
-                    <h3 class="text-xl font-semibold text-charcoal">
-                      百鬼グリッチ HYAKKI GLITCH
-                    </h3>
-                  </header>
-                  <div class="mb-4">
-                    <div class="text-charcoal/70 text-sm mb-4">
-                      Three.jsで作ったブラウザで遊べる三人称バトルロイヤル
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-1.5">
-                      <span
-                        class="bg-gray-50 text-gray-800 border border-gray-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Three.js</span
-                      >
-                      <span
-                        class="bg-yellow-50 text-yellow-700 border border-yellow-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >JavaScript</span
-                      >
-                      <span
-                        class="bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Vite</span
-                      >
-                      <span
-                        class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Blender</span
-                      >
-                      <span
-                        class="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold px-2.5 py-1 rounded-md"
-                        >Cloudflare Workers</span
-                      >
-                    </div>
+                    <p class="tech">Blender · Three.js · React</p>
+                    <p class="mt-5 text-link">
+                      Website<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://blender-works.pages.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
                     <img
-                      src="img/hyakki-glitch.jpg"
-                      alt="百鬼グリッチのタイトル画面。6人のキャラクター選択とバトル開始ボタン"
-                      width="1100"
-                      height="620"
+                      src="img/blender-works-catalog.jpg"
+                      alt="3Dモデルカタログのスタイライズド・アップル詳細"
                       loading="lazy"
-                      class="w-full h-auto mt-4 rounded-md"
                     />
                   </div>
-                </div>
-                <footer class="flex justify-center mt-4">
-                  <a
-                    href="https://hyakki-glitch.trace-effect.workers.dev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-white text-teal border border-teal py-2 px-6 rounded-full hover:bg-teal hover:text-white transition-all text-sm font-medium shadow-sm"
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      3D Model Catalog
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Blender で作った 3D モデルのカタログ
+                    </p>
+
+                    <p class="tech">Blender · Three.js · React</p>
+                    <p class="mt-5 text-link">
+                      Website<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+                <a
+                  href="https://nullspace-typing.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card reveal"
+                >
+                  <div class="card-media">
+                    <img
+                      src="img/NullSpaceTyping.png"
+                      alt="タイピングゲームの画面"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-6">
+                    <h4 class="text-lg font-medium text-ink">
+                      NullSpace Typing
+                    </h4>
+                    <p class="mt-1 text-sm text-mute">
+                      Three.js で作ったテトリスエフェクト風タイピングゲーム
+                    </p>
+
+                    <p class="tech">Three.js</p>
+                    <p class="mt-5 text-link">
+                      Play<span aria-hidden="true">↗</span>
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-24">
+              <h3 class="subhead reveal">Archive<span>2021–2022</span></h3>
+              <p
+                class="mt-4 max-w-2xl text-[15px] leading-relaxed text-mute reveal"
+              >
+                生成 AI
+                が普及する前に、設計から実装まですべて手で書いて作った作品です。
+              </p>
+              <div class="mt-8 border-t border-line">
+                <a
+                  href="https://github.com/ikeyu0806/vue-calendar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="archive-row reveal"
+                >
+                  <span class="archive-year font-display text-sm text-mute"
+                    >2021</span
                   >
-                    Link
-                  </a>
-                </footer>
+                  <img
+                    src="img/vue_calendar.png"
+                    alt="カレンダーサービスの画面"
+                    loading="lazy"
+                    class="archive-thumb"
+                  />
+                  <span class="min-w-0 archive-text">
+                    <span
+                      class="block md:hidden font-display text-xs tracking-[0.12em] text-mute mb-1"
+                      >2021</span
+                    >
+                    <span class="block text-base font-medium text-ink"
+                      >自作カレンダーサービス</span
+                    >
+                    <span class="block mt-1 text-sm text-mute"
+                      >Vue.js と GraphQL で作ったカレンダー。バックエンドは
+                      Go。</span
+                    >
+                  </span>
+                  <span class="hidden md:block tech mt-0 text-right"
+                    >Go · GraphQL · Vue.js</span
+                  >
+                  <span class="text-mute" aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/blog-app-frontend"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="archive-row reveal"
+                >
+                  <span class="archive-year font-display text-sm text-mute"
+                    >2021</span
+                  >
+                  <img
+                    src="img/blog_app.png"
+                    alt="ブログサービスの画面"
+                    loading="lazy"
+                    class="archive-thumb"
+                  />
+                  <span class="min-w-0 archive-text">
+                    <span
+                      class="block md:hidden font-display text-xs tracking-[0.12em] text-mute mb-1"
+                      >2021</span
+                    >
+                    <span class="block text-base font-medium text-ink"
+                      >自作ブログサービス</span
+                    >
+                    <span class="block mt-1 text-sm text-mute"
+                      >Nuxt と Python FastAPI で作ったブログサービス。</span
+                    >
+                  </span>
+                  <span class="hidden md:block tech mt-0 text-right"
+                    >Python · FastAPI · Vue.js</span
+                  >
+                  <span class="text-mute" aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/pocket-organize-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="archive-row reveal"
+                >
+                  <span class="archive-year font-display text-sm text-mute"
+                    >2021</span
+                  >
+                  <img
+                    src="img/pocket_organize.png"
+                    alt="Pocket記事整理サービスの画面"
+                    loading="lazy"
+                    class="archive-thumb"
+                  />
+                  <span class="min-w-0 archive-text">
+                    <span
+                      class="block md:hidden font-display text-xs tracking-[0.12em] text-mute mb-1"
+                      >2021</span
+                    >
+                    <span class="block text-base font-medium text-ink"
+                      >Pocket 記事整理サービス</span
+                    >
+                    <span class="block mt-1 text-sm text-mute"
+                      >Pocket にクリップした記事を整理するサービス。</span
+                    >
+                  </span>
+                  <span class="hidden md:block tech mt-0 text-right"
+                    >Go · Vue.js</span
+                  >
+                  <span class="text-mute" aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://github.com/ikeyu0806/UnityChanSnowBallFight"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="archive-row reveal"
+                >
+                  <span class="archive-year font-display text-sm text-mute"
+                    >2022</span
+                  >
+                  <img
+                    src="img/UnityChanSnowBallFight.png"
+                    alt="Unityの3Dアクションゲームの画面"
+                    loading="lazy"
+                    class="archive-thumb"
+                  />
+                  <span class="min-w-0 archive-text">
+                    <span
+                      class="block md:hidden font-display text-xs tracking-[0.12em] text-mute mb-1"
+                      >2022</span
+                    >
+                    <span class="block text-base font-medium text-ink"
+                      >Unity 3D アクションゲーム</span
+                    >
+                    <span class="block mt-1 text-sm text-mute"
+                      >Unity で開発した雪合戦の 3D アクションゲーム。</span
+                    >
+                  </span>
+                  <span class="hidden md:block tech mt-0 text-right"
+                    >Unity · C#</span
+                  >
+                  <span class="text-mute" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="links" class="py-20 section-hidden">
-        <div class="container mx-auto max-w-4xl px-4">
-          <div
-            class="bg-white/40 backdrop-blur-md border border-white/60 shadow-xl rounded-2xl p-6 md:p-10 text-center"
-          >
-            <h2 class="text-3xl font-semibold mb-10 text-charcoal">Links</h2>
+        <section id="links" class="section">
+          <div class="section-inner">
+            <div class="section-head reveal">
+              <p class="eyebrow">
+                <span class="font-display text-ink">04</span
+                ><span class="mx-3 text-line">—</span>Links
+              </p>
+              <h2
+                class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
+              >
+                発信・プロフィール
+              </h2>
+            </div>
+            <ul
+              class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-line"
+            >
+              <li class="reveal">
+                <a
+                  href="https://github.com/ikeyu0806"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>GitHub</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://ikeyu0806.hatenablog.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>はてなブログ</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://qiita.com/yikegaya"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>Qiita</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://note.com/ikeyu0806"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>note</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://booklog.jp/users/ikeyu0806"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>Booklog</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://www.linkedin.com/in/%E7%A5%90%E8%B2%B4-%E6%B1%A0%E8%B0%B7-61a31661/?originalSubdomain=jp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>LinkedIn</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li class="reveal">
+                <a
+                  href="https://www.wantedly.com/id/yuki_ikegaya"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-row"
+                  ><span>Wantedly</span><span aria-hidden="true">↗</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
 
-            <div class="flex flex-wrap justify-center gap-4">
-              <a
-                href="https://github.com/ikeyu0806"
-                target="_blank"
-                class="bg-white text-gray-800 border border-gray-300 py-2.5 px-6 rounded-full hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all shadow-sm font-medium text-sm min-w-[120px]"
+        <section id="contact" class="section pb-32">
+          <div class="section-inner">
+            <div class="section-head reveal">
+              <p class="eyebrow">
+                <span class="font-display text-ink">05</span
+                ><span class="mx-3 text-line">—</span>Contact
+              </p>
+              <h2
+                class="mt-4 text-3xl md:text-4xl font-medium tracking-tight text-ink"
               >
-                Github
-              </a>
-              <a
-                href="https://ikeyu0806.hatenablog.com/"
-                target="_blank"
-                class="bg-white text-teal border border-teal/40 py-2.5 px-6 rounded-full hover:bg-teal hover:text-white hover:border-teal transition-all shadow-sm font-medium text-sm min-w-[120px]"
+                お問い合わせ
+              </h2>
+            </div>
+            <div class="mt-12 reveal">
+              <p
+                class="max-w-xl text-[15px] md:text-base leading-loose text-ink/85"
               >
-                はてなブログ
-              </a>
-              <a
-                href="https://qiita.com/yikegaya"
-                target="_blank"
-                class="bg-white text-emerald-700 border border-emerald-200 py-2.5 px-6 rounded-full hover:bg-[#55c500] hover:text-white hover:border-[#55c500] transition-all shadow-sm font-medium text-sm min-w-[120px]"
-              >
-                Qiita
-              </a>
-              <a
-                href="https://note.com/ikeyu0806"
-                target="_blank"
-                class="bg-white text-[#217A70] border border-[#41C9B4]/40 py-2.5 px-6 rounded-full hover:bg-[#217A70] hover:text-white hover:border-[#217A70] transition-all shadow-sm font-medium text-sm min-w-[120px]"
-              >
-                note
-              </a>
-              <a
-                href="https://booklog.jp/users/ikeyu0806"
-                target="_blank"
-                class="bg-white text-teal border border-teal/40 py-2.5 px-6 rounded-full hover:bg-teal hover:text-white hover:border-teal transition-all shadow-sm font-medium text-sm min-w-[120px]"
-              >
-                Booklog
-              </a>
-              <a
-                href="https://www.linkedin.com/in/%E7%A5%90%E8%B2%B4-%E6%B1%A0%E8%B0%B7-61a31661/?originalSubdomain=jp"
-                target="_blank"
-                class="bg-white text-blue-700 border border-blue-200 py-2.5 px-6 rounded-full hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-sm font-medium text-sm min-w-[120px]"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://www.wantedly.com/id/yuki_ikegaya"
-                target="_blank"
-                class="bg-white text-cyan-700 border border-cyan-200 py-2.5 px-6 rounded-full hover:bg-[#00b2b0] hover:text-white hover:border-[#00b2b0] transition-all shadow-sm font-medium text-sm min-w-[120px]"
-              >
-                Wantedly
+                お仕事のご相談や、プロジェクトに関するお問い合わせは、メールでお気軽にご連絡ください。
+              </p>
+              <a href="mailto:ikeyu0806@gmail.com" class="mail-button mt-10">
+                <span>メールで連絡する</span><span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <section id="contact" class="py-20 section-hidden">
-        <div class="container mx-auto max-w-xl px-4">
-          <div
-            class="bg-white/40 backdrop-blur-md border border-white/60 shadow-xl rounded-2xl p-6 md:p-10 text-center"
-          >
-            <h2 class="text-3xl font-semibold mb-6 text-charcoal">Contact</h2>
-            <p class="text-charcoal/80 text-sm md:text-base leading-relaxed">
-              お仕事のご相談や、プロジェクトに関するお問い合わせは<br
-                class="hidden sm:block"
-              />下記のボタンよりお気軽にご連絡ください。
-            </p>
-            <a
-              href="mailto:ikeyu0806@gmail.com"
-              class="inline-block bg-charcoal text-white py-3.5 px-10 rounded-full mt-6 hover:bg-charcoal/90 transition-all font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-            >
-              メールで連絡
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer
-        class="py-6 bg-charcoal text-center text-sm text-white/90 relative z-20"
-      >
-        <div>
-          &copy; <span id="current-year"></span> 池谷祐貴 All rights reserved.
+      <footer class="border-t border-line">
+        <div
+          class="mx-auto max-w-6xl px-5 md:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between text-xs text-mute"
+        >
+          <p class="font-display tracking-[0.12em]">
+            &copy; <span id="current-year"></span> Yuki Ikegaya
+          </p>
+          <p>Background built with Three.js</p>
         </div>
       </footer>
     </div>
@@ -1521,96 +1169,469 @@
 </html>
 
 <style>
-  /* 各セクションを非表示からアニメーションで表示 */
-  .section-hidden {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-      opacity 0.6s ease-out,
-      transform 0.6s ease-out;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  ::selection {
+    background: rgba(0, 137, 123, 0.18);
   }
 
-  .section-visible {
-    opacity: 1;
-    transform: translateY(0);
+  #site-header.is-scrolled {
+    background: rgba(248, 247, 244, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e4e2dc;
   }
-  /* カードの立体ホバー */
-  .tilt-card {
+  .nav-link {
     position: relative;
-    transition:
-      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.5s ease;
-    will-change: transform;
+    transition: color 0.2s;
   }
-  .tilt-card.is-tilting {
-    transition:
-      transform 0.08s linear,
-      box-shadow 0.3s ease;
-    box-shadow: 0 18px 40px -18px rgba(0, 150, 136, 0.45);
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: #1c1c1c;
   }
-  .tilt-glare {
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: #1c1c1c;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .eyebrow {
+    font-family: "Jost", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6f6f6a;
+  }
+  .section {
+    padding: 7rem 0;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding: 9rem 0;
+    }
+  }
+  .section-inner {
+    margin: 0 auto;
+    max-width: 72rem;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .section-inner {
+      padding: 0 2rem;
+    }
+  }
+  .tech {
+    margin-top: 1rem;
+    font-family: "Jost", "Noto Sans JP", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #8a8a84;
+    line-height: 1.8;
+  }
+  .text-link {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: baseline;
+    font-family: "Jost", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1c1c1c;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  a:hover > .text-link,
+  .text-link:hover {
+    color: #00897b;
+  }
+
+  /* hero */
+  .hero-in > * {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero-in > *:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .hero-in > *:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .hero-in > *:nth-child(4) {
+    animation-delay: 0.35s;
+  }
+  .hero-in > *:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .scroll-cue {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .scroll-line {
+    position: relative;
+    width: 1px;
+    height: 48px;
+    background: #e4e2dc;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: "";
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: radial-gradient(
-      circle at var(--gx, 50%) var(--gy, 50%),
-      rgba(0, 150, 136, 0.14),
-      transparent 60%
-    );
+    background: #1c1c1c;
+    animation: scrollLine 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
   }
-  .tilt-card.is-tilting .tilt-glare {
+  @keyframes scrollLine {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* about */
+  .stat {
+    border-top: 1px solid #e4e2dc;
+    padding-top: 1rem;
+  }
+  .stat dt {
+    font-family: "Jost", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6f6f6a;
+  }
+  .stat dd {
+    margin-top: 0.5rem;
+    font-size: 14px;
+    color: #6f6f6a;
+  }
+  .stat dd span {
+    font-family: "Jost", sans-serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1;
+    color: #1c1c1c;
+    margin-right: 0.2rem;
+  }
+  .skill {
+    background: rgba(255, 255, 255, 0.78);
+    padding: 2.25rem 2rem;
+  }
+
+  /* experience */
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 2.25rem 0;
+    border-top: 1px solid #e4e2dc;
+  }
+  .timeline-item:last-child {
+    border-bottom: 1px solid #e4e2dc;
+  }
+  @media (min-width: 768px) {
+    .timeline-item {
+      grid-template-columns: 13rem 1fr;
+      gap: 2rem;
+    }
+  }
+  .timeline-period {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: "Jost", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: #1c1c1c;
+    height: fit-content;
+    padding-top: 0.15rem;
+  }
+  .timeline-dash {
+    width: 1.25rem;
+    height: 1px;
+    background: #b9b7b0;
+  }
+
+  /* works */
+  .featured {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .featured {
+      grid-template-columns: 7fr 5fr;
+      gap: 4rem;
+    }
+    .featured .lg\:order-2 {
+      order: 2;
+    }
+  }
+  .featured-media {
+    display: block;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid #e4e2dc;
+    background: #fff;
+    aspect-ratio: 16 / 10;
+  }
+  .featured-media img,
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .featured-media:hover img,
+  .card:hover .card-media img {
+    transform: scale(1.035);
+  }
+  .subhead {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: "Jost", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: #1c1c1c;
+  }
+  .subhead span {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 13px;
+    color: #6f6f6a;
+    letter-spacing: 0.04em;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.25rem;
+    border: 1px solid #e4e2dc;
+    background: rgba(255, 255, 255, 0.82);
+    overflow: hidden;
+    transition:
+      border-color 0.3s,
+      transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.4s;
+  }
+  .card:hover {
+    border-color: #c9c6be;
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -32px rgba(28, 28, 28, 0.35);
+  }
+  .card-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid #e4e2dc;
+    background: #f1f0ec;
+  }
+  .card-media--code {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: #1c1c1c;
+  }
+  .card-media--code pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #d6d3cb;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .card-media--code .text-teal {
+    color: #4db6ac;
+  }
+  .archive-row {
+    display: grid;
+    grid-template-columns: 3rem 5rem 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0.25rem;
+    border-bottom: 1px solid #e4e2dc;
+    transition: background 0.3s;
+  }
+  .archive-year {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .archive-row {
+      grid-template-columns: 5.5rem 1fr auto;
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .archive-year {
+      display: block;
+    }
+    .archive-row {
+      grid-template-columns: 4rem 7rem 1fr 14rem auto;
+      gap: 2rem;
+    }
+  }
+  .archive-row:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .archive-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 0.5rem;
+    border: 1px solid #e4e2dc;
+  }
+
+  /* links & contact */
+  .link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 0.25rem;
+    border-bottom: 1px solid #e4e2dc;
+    font-size: 15px;
+    color: #1c1c1c;
+    transition:
+      color 0.2s,
+      padding 0.3s;
+  }
+  @media (min-width: 640px) {
+    .link-row {
+      margin-right: 2rem;
+    }
+  }
+  .link-row:hover {
+    color: #00897b;
+    padding-left: 0.75rem;
+  }
+  .mail-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.1rem 2rem;
+    border-radius: 999px;
+    background: #1c1c1c;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    transition:
+      background 0.3s,
+      gap 0.3s;
+  }
+  .mail-button:hover {
+    background: #00897b;
+    gap: 3rem;
+  }
+
+  /* reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.is-visible {
     opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal,
+    .hero-in > * {
+      opacity: 1;
+      transform: none;
+      animation: none;
+      transition: none;
+    }
+    .scroll-line::after {
+      animation: none;
+    }
   }
 </style>
 
 <script>
-  // Intersection Observerを設定
-  const sections = document.querySelectorAll(".section-hidden");
+  // スクロールで要素をふわっと表示する。画面より高い要素もあるのでしきい値は 0。
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+  );
+  document
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
 
-  // 画面より高いセクションは、見えている割合がしきい値（例: 0.15）に届かない。
-  // スマホの Private Works がこの状態になり、透明のまま表示されなかった。
-  const observerOptions = {
-    threshold: 0,
-  };
-
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("section-visible");
-        observer.unobserve(entry.target);
-      }
+  // ヘッダーの背景と、表示中セクションのナビ強調
+  const header = document.getElementById("site-header");
+  const navLinks = [...document.querySelectorAll(".nav-link")];
+  const navTargets = navLinks.map((a) =>
+    document.querySelector(a.getAttribute("href")),
+  );
+  function onScroll() {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    const mid = window.innerHeight * 0.4;
+    let active = -1;
+    navTargets.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top < mid) active = i;
     });
-  }, observerOptions);
-
-  sections.forEach((section) => {
-    observer.observe(section);
-  });
-
-  const yearSpan = document.getElementById("current-year");
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
+    navLinks.forEach((a, i) => a.classList.toggle("is-active", i === active));
   }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  document.getElementById("current-year").textContent =
+    new Date().getFullYear();
 </script>
+
 <script type="importmap">
   {
     "imports": {
-      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
     }
   }
 </script>
 
 <script type="module">
   import * as THREE from "three";
-  import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-  import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 
-  // ヒーローの背後に、経歴と個人開発にちなんだ記号を浮かべる
-  // (VR ゴーグル, ゲームコントローラー, 棒グラフ, 書類とチェック, 吹き出し, ワイヤーフレームの立方体, DB)。
-  // スクロールすると記号は画面の端へ退きながら粒子に分解し、セクションごとに色が変わる。
+  // コンセプト: 「データが流れて、形になる」
+  // ひとつの粒子群がセクションごとに形を組み替える。
+  //   トップ: 緯線と経線でできた地球儀 (Web・世界中のユーザー)
+  //   About: 波打つ信号面 (マーケティングのシグナル)
+  //   Experience: 8つの節目を持つ二重らせん (キャリアの年表)
+  //   Works: 格子状のデータキューブ (プロダクトとデータ)
   const container = document.getElementById("three-bg");
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -1631,7 +1652,8 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(renderer.domElement);
 
-    const FOV = 45;
+    const FOV = 40;
+    const CAM_Z = 9;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       FOV,
@@ -1639,524 +1661,232 @@
       0.1,
       100,
     );
-    camera.position.set(0, 0, 8);
-    scene.add(camera);
+    camera.position.set(0, 0, CAM_Z);
 
-    // ---------- 共通の配色 ----------
-    const colors = {
-      uColorA: { value: new THREE.Color("#009688") },
-      uColorB: { value: new THREE.Color("#4dd0e1") },
-      uColorC: { value: new THREE.Color("#ffc107") },
-    };
-    const shared = { uTime: { value: 0 }, ...colors };
+    // ---------- 形のターゲット ----------
+    const N = lowPower ? 5000 : 11000;
+    const rand = Math.random;
 
-    // ---------- 記号のジオメトリ ----------
-    // どれも中心を原点に、外接球の半径を 1 にそろえる
-    function normalize(geo) {
-      geo.computeBoundingSphere();
-      const { center, radius } = geo.boundingSphere;
-      geo.translate(-center.x, -center.y, -center.z);
-      geo.scale(1 / radius, 1 / radius, 1 / radius);
-      geo.computeBoundingSphere();
-      return geo;
-    }
-    const nonIndexed = (g) => (g.index ? g.toNonIndexed() : g);
-    const merge = (list) =>
-      mergeGeometries(
-        list.map((g) => {
-          const n = nonIndexed(g);
-          n.deleteAttribute("uv");
-          return n;
-        }),
-      );
-
-    const box = (w, h, d, x = 0, y = 0, z = 0, rz = 0) => {
-      const g = new THREE.BoxGeometry(w, h, d);
-      if (rz) g.rotateZ(rz);
-      g.translate(x, y, z);
-      return g;
-    };
-    const ball = (r, x, y, z) => {
-      const g = new THREE.SphereGeometry(r, 20, 14);
-      g.translate(x, y, z);
-      return g;
-    };
-    function roundedRect(w, h, r) {
-      const s = new THREE.Shape();
-      const x = -w / 2;
-      const y = -h / 2;
-      s.moveTo(x + r, y);
-      s.lineTo(x + w - r, y);
-      s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r);
-      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h);
-      s.quadraticCurveTo(x, y + h, x, y + h - r);
-      s.lineTo(x, y + r);
-      s.quadraticCurveTo(x, y, x + r, y);
-      return s;
-    }
-    const extrude = (shape, depth) => {
-      const g = new THREE.ExtrudeGeometry(shape, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: 0.06,
-        bevelSize: 0.05,
-        bevelSegments: 3,
-        curveSegments: 16,
-      });
-      g.translate(0, 0, -depth / 2);
-      return g;
-    };
-
-    // データ基盤: 円柱を3段重ねたデータベース
-    function databaseGeometry() {
-      const disks = [];
-      for (let i = 0; i < 3; i++) {
-        const c = new THREE.CylinderGeometry(1, 1, 0.5, 48, 1);
-        c.translate(0, i * 0.62, 0);
-        disks.push(c);
+    function globe(i, out) {
+      const r = 2;
+      if (i % 4 === 0) {
+        // 経線 12 本
+        const lon = (Math.floor(rand() * 12) / 12) * Math.PI * 2;
+        const lat = (rand() - 0.5) * Math.PI;
+        out.set(
+          r * Math.cos(lat) * Math.cos(lon),
+          r * Math.sin(lat),
+          r * Math.cos(lat) * Math.sin(lon),
+        );
+      } else {
+        // 緯線 18 本
+        const ring = Math.floor(rand() * 18);
+        const lat = -Math.PI / 2 + ((ring + 0.5) / 18) * Math.PI;
+        const lon = rand() * Math.PI * 2;
+        out.set(
+          r * Math.cos(lat) * Math.cos(lon),
+          r * Math.sin(lat),
+          r * Math.cos(lat) * Math.sin(lon),
+        );
       }
-      return merge(disks);
     }
 
-    // VR プラットフォーム: ゴーグル
-    function vrGeometry() {
-      const body = roundedRect(2.2, 1.15, 0.42);
-      const front = extrude(body, 0.55);
-      const parts = [front];
-      for (const x of [-0.52, 0.52]) {
-        const lens = new THREE.CylinderGeometry(0.3, 0.34, 0.16, 32);
-        lens.rotateX(Math.PI / 2);
-        lens.translate(x, 0.02, 0.38);
-        parts.push(lens);
-      }
-      const strap = new THREE.TorusGeometry(1.15, 0.07, 10, 40, Math.PI);
-      strap.rotateX(Math.PI / 2);
-      strap.translate(0, 0, -0.25);
-      parts.push(strap);
-      return merge(parts);
+    function wave(i, out) {
+      // 行ごとに並べた点で、なだらかな地形のような信号面を作る
+      const rows = 34;
+      const row = Math.floor(rand() * rows);
+      const z = (row / (rows - 1) - 0.5) * 5;
+      const x = (rand() - 0.5) * 6;
+      const y =
+        0.38 * Math.sin(x * 1.3 + z * 0.4) + 0.3 * Math.cos(z * 1.1 - x * 0.3);
+      out.set(x, y, z);
     }
 
-    // 個人開発のゲーム: コントローラー
-    function controllerGeometry() {
-      const body = new THREE.CapsuleGeometry(0.55, 1.3, 8, 24);
-      body.rotateZ(Math.PI / 2);
-      const parts = [body];
-      for (const sx of [-1, 1]) {
-        const grip = new THREE.CapsuleGeometry(0.42, 0.55, 8, 20);
-        grip.rotateZ(sx * 0.55);
-        grip.translate(sx * 0.85, -0.45, 0);
-        parts.push(grip);
+    function helix(i, out) {
+      const k = rand();
+      const height = 5.2;
+      const turns = 2.2;
+      if (k < 0.62) {
+        const t = rand();
+        const a = t * Math.PI * 2 * turns + (rand() < 0.5 ? 0 : Math.PI);
+        out.set(Math.cos(a) * 0.85, (t - 0.5) * height, Math.sin(a) * 0.85);
+      } else if (k < 0.8) {
+        // 2本の鎖をつなぐ横木
+        const step = Math.floor(rand() * 28);
+        const t = (step + 0.5) / 28;
+        const a = t * Math.PI * 2 * turns;
+        const s = rand() * 2 - 1;
+        out.set(
+          Math.cos(a) * 0.85 * s,
+          (t - 0.5) * height,
+          Math.sin(a) * 0.85 * s,
+        );
+      } else {
+        // 8つの節目 (8社)
+        const node = Math.floor(rand() * 8);
+        const t = (node + 0.5) / 8;
+        const v = new THREE.Vector3()
+          .randomDirection()
+          .multiplyScalar(0.16 * Math.cbrt(rand()));
+        const a = t * Math.PI * 2 * turns;
+        out.set(
+          Math.cos(a) * 0.85 + v.x,
+          (t - 0.5) * height + v.y,
+          Math.sin(a) * 0.85 + v.z,
+        );
       }
-      parts.forEach((g) => g.scale(1, 1, 0.6));
-      // 十字キーと4つのボタン
-      parts.push(box(0.42, 0.13, 0.12, -0.7, 0.05, 0.36));
-      parts.push(box(0.13, 0.42, 0.12, -0.7, 0.05, 0.36));
-      for (const [x, y] of [
-        [0.7, 0.22],
-        [0.7, -0.12],
-        [0.53, 0.05],
-        [0.87, 0.05],
-      ]) {
-        parts.push(ball(0.09, x, y, 0.33));
-      }
-      return merge(parts);
     }
 
-    // 広告運用・データ分析: 伸びていく棒グラフと矢印
-    function chartGeometry() {
-      const parts = [box(2.0, 0.1, 0.4, 0, -0.05, 0)];
-      [0.5, 0.85, 1.25, 1.7].forEach((h, i) => {
-        parts.push(box(0.34, h, 0.34, -0.72 + i * 0.48, h / 2, 0));
-      });
-      const shaft = new THREE.CylinderGeometry(0.05, 0.05, 1.5, 12);
-      const head = new THREE.ConeGeometry(0.16, 0.32, 20);
-      head.translate(0, 0.9, 0);
-      const arrow = merge([shaft, head]);
-      arrow.rotateZ(-0.95);
-      arrow.translate(-0.05, 1.65, 0.3);
-      parts.push(arrow);
-      return merge(parts);
+    function lattice(i, out) {
+      // 4×4×4 の格子の辺の上に点を並べる
+      const g = 4;
+      const size = 3;
+      const pick = () => (Math.floor(rand() * g) / (g - 1) - 0.5) * size;
+      const along = (rand() - 0.5) * size;
+      const axis = Math.floor(rand() * 3);
+      if (axis === 0) out.set(along, pick(), pick());
+      else if (axis === 1) out.set(pick(), along, pick());
+      else out.set(pick(), pick(), along);
     }
 
-    // AI 文書レビュー: 書類とチェックマーク
-    function documentGeometry() {
-      const parts = [extrude(roundedRect(1.4, 1.85, 0.12), 0.08)];
-      [0.55, 0.3, 0.05, -0.2].forEach((y, i) => {
-        const w = i === 3 ? 0.55 : 0.95;
-        parts.push(box(w, 0.08, 0.06, -0.12 - (0.95 - w) / 2, y, 0.12));
-      });
-      parts.push(box(0.16, 0.5, 0.16, 0.18, -0.6, 0.25, 0.8));
-      parts.push(box(0.16, 0.95, 0.16, 0.6, -0.42, 0.25, -0.6));
-      return merge(parts);
-    }
-
-    // チャットアプリ・AI エージェント: 吹き出し
-    function chatGeometry() {
-      const s = roundedRect(2.0, 1.3, 0.45);
-      const parts = [extrude(s, 0.35)];
-      const tail = new THREE.Shape();
-      tail.moveTo(-0.55, -0.55);
-      tail.lineTo(-0.75, -1.0);
-      tail.lineTo(-0.2, -0.6);
-      tail.closePath();
-      parts.push(extrude(tail, 0.35));
-      for (const x of [-0.45, 0, 0.45]) parts.push(ball(0.13, x, 0, 0.28));
-      return merge(parts);
-    }
-
-    // Blender・Three.js: 頂点が光るワイヤーフレームの立方体
-    function wireCubeGeometry() {
-      const corners = [];
-      for (const x of [-1, 1])
-        for (const y of [-1, 1])
-          for (const z of [-1, 1]) corners.push(new THREE.Vector3(x, y, z));
-      const parts = corners.map((c) => ball(0.16, c.x, c.y, c.z));
-      const up = new THREE.Vector3(0, 1, 0);
-      for (let i = 0; i < corners.length; i++) {
-        for (let j = i + 1; j < corners.length; j++) {
-          const d = corners[i].distanceTo(corners[j]);
-          if (Math.abs(d - 2) > 1e-3) continue;
-          const c = new THREE.CylinderGeometry(0.05, 0.05, d, 10, 1);
-          const dir = corners[j].clone().sub(corners[i]).normalize();
-          c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir));
-          const mid = corners[i].clone().add(corners[j]).multiplyScalar(0.5);
-          c.translate(mid.x, mid.y, mid.z);
-          parts.push(c);
-        }
+    const shapes = [globe, wave, helix, lattice];
+    const geo = new THREE.BufferGeometry();
+    const v = new THREE.Vector3();
+    const targets = shapes.map((fn) => {
+      const arr = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        fn(i, v);
+        v.toArray(arr, i * 3);
       }
-      return merge(parts);
-    }
-
-    // ---------- 材質: ホログラム調のガラス ----------
-    const glyphVertex = /* glsl */ `
-      varying vec3 vNormal;
-      varying vec3 vViewPos;
-      varying float vY;
-      void main(){
-        vY=position.y*0.5+0.5;
-        vNormal=normalize(normalMatrix*normal);
-        vec4 mv=modelViewMatrix*vec4(position,1.0);
-        vViewPos=mv.xyz;
-        gl_Position=projectionMatrix*mv;
-      }
-    `;
-    const glyphFragment = /* glsl */ `
-      uniform float uOpacity;
-      uniform float uTint;
-      uniform float uAccent;
-      uniform float uGlow;
-      uniform float uTime;
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform vec3 uColorC;
-      varying vec3 vNormal;
-      varying vec3 vViewPos;
-      varying float vY;
-      void main(){
-        vec3 n=normalize(vNormal);
-        if(!gl_FrontFacing) n=-n;
-        vec3 v=normalize(-vViewPos);
-        vec3 L=normalize(vec3(0.4,0.85,0.6));
-        float fres=pow(1.0-max(dot(n,v),0.0),2.0);
-        vec3 base=mix(uColorA,uColorB,clamp(vY*0.8+uTint*0.5+0.05,0.0,1.0));
-        base=mix(base,uColorC,uAccent*smoothstep(0.35,1.0,vY));
-        float diff=max(dot(n,L),0.0);
-        float spec=pow(max(dot(reflect(-L,n),v),0.0),48.0);
-        // 走査線のようにゆっくり流れる光の帯
-        float scan=smoothstep(0.96,1.0,sin(vY*18.0-uTime*2.2)*0.5+0.5);
-        vec3 irid=0.5+0.5*cos(6.28318*(fres*0.8+vY*0.3+vec3(0.0,0.33,0.67)));
-        vec3 col=base*(0.6+0.5*diff)+irid*fres*0.3+vec3(spec*0.6)+fres*0.35;
-        col+=scan*0.25+uGlow*0.15;
-        col=mix(col,vec3(1.0),0.18);
-        gl_FragColor=vec4(col,uOpacity);
-      }
-    `;
-
-    // ---------- 分解したときの粒子 ----------
-    const pointVertex = /* glsl */ `
-      uniform float uTime;
-      uniform float uExplode;
-      uniform float uPixelRatio;
-      attribute float aSeed;
-      varying float vSeed;
-      void main(){
-        vec3 dir=normalize(position+vec3(0.001));
-        vec3 p=position+dir*uExplode*(0.4+aSeed*1.8);
-        p+=vec3(sin(uTime*0.7+aSeed*20.0),cos(uTime*0.6+aSeed*13.0),sin(uTime*0.5+aSeed*7.0))*uExplode*0.18;
-        vSeed=aSeed;
-        vec4 mv=modelViewMatrix*vec4(p,1.0);
-        gl_PointSize=(3.0+aSeed*4.0)*uPixelRatio*(6.0/-mv.z);
-        gl_Position=projectionMatrix*mv;
-      }
-    `;
-    const pointFragment = /* glsl */ `
-      uniform float uPointOpacity;
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform vec3 uColorC;
-      varying float vSeed;
-      void main(){
-        float d=length(gl_PointCoord-0.5);
-        if(d>0.5) discard;
-        vec3 col=mix(uColorA,uColorB,vSeed);
-        col=mix(col,uColorC,step(0.85,vSeed));
-        gl_FragColor=vec4(col,uPointOpacity*smoothstep(0.5,0.2,d));
-      }
-    `;
-
-    // ---------- 配置 ----------
-    // hero: ヒーロー表示中の位置 (画面を -1〜1 に正規化), side: スクロール後に退く位置
-    const specs = [
-      {
-        key: "controller",
-        tilt: [0.2, 0],
-        hero: [-0.6, 0.66],
-        side: [-0.93, 0.55],
-        z: -9,
-        size: 0.95,
-        tint: 0.1,
-        accent: 0.0,
-      },
-      {
-        key: "chat",
-        hero: [0.28, 0.74],
-        side: [0.93, 0.62],
-        z: -10,
-        size: 0.95,
-        tint: 0.7,
-        accent: 0.0,
-      },
-      {
-        key: "database",
-        tilt: [0.45, 0],
-        hero: [0.85, 0.42],
-        side: [0.95, -0.05],
-        z: -9.5,
-        size: 0.85,
-        tint: 0.4,
-        accent: 0.6,
-      },
-      {
-        key: "vr",
-        tilt: [0.15, 0],
-        hero: [-0.85, -0.22],
-        side: [-0.95, -0.1],
-        z: -9,
-        size: 1.05,
-        tint: 0.2,
-        accent: 0.8,
-      },
-      {
-        key: "chart",
-        tilt: [0.15, 0],
-        hero: [0.84, -0.56],
-        side: [0.92, -0.65],
-        z: -8.5,
-        size: 0.9,
-        tint: 0.6,
-        accent: 0.3,
-      },
-      {
-        key: "document",
-        hero: [-0.5, -0.86],
-        side: [-0.92, -0.7],
-        z: -10,
-        size: 0.8,
-        tint: 0.3,
-        accent: 0.5,
-      },
-      {
-        key: "cube",
-        tilt: [0.45, 0.6],
-        hero: [0.0, 0.0],
-        side: [0.0, 1.2],
-        z: -11,
-        size: 1.25,
-        tint: 0.9,
-        accent: 0.2,
-      },
-    ];
-    const smallSpecs = {
-      controller: [
-        [-0.55, 0.82],
-        [-0.9, 0.5],
-      ],
-      chat: [
-        [0.55, 0.84],
-        [0.9, 0.6],
-      ],
-      database: [
-        [0.88, 0.25],
-        [0.95, 0.0],
-      ],
-      vr: [
-        [-0.88, -0.1],
-        [-0.95, -0.2],
-      ],
-      chart: [
-        [0.6, -0.86],
-        [0.9, -0.7],
-      ],
-      document: [
-        [-0.5, -0.88],
-        [-0.9, -0.75],
-      ],
-      cube: [
-        [0.0, 0.2],
-        [0.0, 1.3],
-      ],
-    };
-
-    const glyphs = [];
-    let ready = false;
-    const pixelRatioUniform = { value: renderer.getPixelRatio() };
-    const sampleCount = lowPower ? 260 : 520;
-
-    function addGlyph(spec, geometry) {
-      normalize(geometry);
-      const uniforms = {
-        ...shared,
-        uOpacity: { value: 0.95 },
-        uTint: { value: spec.tint },
-        uAccent: { value: spec.accent },
-        uGlow: { value: 0 },
-      };
-      const mesh = new THREE.Mesh(
-        geometry,
-        new THREE.ShaderMaterial({
-          uniforms,
-          vertexShader: glyphVertex,
-          fragmentShader: glyphFragment,
-          transparent: true,
-          side: THREE.DoubleSide,
-        }),
-      );
-
-      // 表面からまんべんなく点を拾って、分解用の粒子にする
-      const sampler = new MeshSurfaceSampler(mesh).build();
-      const pts = new Float32Array(sampleCount * 3);
-      const seeds = new Float32Array(sampleCount);
-      const v = new THREE.Vector3();
-      for (let i = 0; i < sampleCount; i++) {
-        sampler.sample(v);
-        v.toArray(pts, i * 3);
-        seeds[i] = Math.random();
-      }
-      const pg = new THREE.BufferGeometry();
-      pg.setAttribute("position", new THREE.BufferAttribute(pts, 3));
-      pg.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
-      const pointUniforms = {
-        ...shared,
-        uExplode: { value: 0 },
-        uPointOpacity: { value: 0 },
-        uPixelRatio: pixelRatioUniform,
-      };
-      const points = new THREE.Points(
-        pg,
-        new THREE.ShaderMaterial({
-          uniforms: pointUniforms,
-          vertexShader: pointVertex,
-          fragmentShader: pointFragment,
-          transparent: true,
-          depthWrite: false,
-        }),
-      );
-
-      const group = new THREE.Group();
-      group.add(mesh, points);
-      camera.add(group);
-
-      const g = {
-        spec,
-        group,
-        mesh,
-        uniforms,
-        pointUniforms,
-        phase: Math.random() * Math.PI * 2,
-        spin: 0,
-        hover: 0,
-        appear: reducedMotion ? 1 : 0,
-        sphere: new THREE.Sphere(),
-      };
-      glyphs.push(g);
-      if (reducedMotion && ready) render(0);
-    }
-
-    const byKey = Object.fromEntries(specs.map((s) => [s.key, s]));
-    addGlyph(byKey.database, databaseGeometry());
-    addGlyph(byKey.vr, vrGeometry());
-    addGlyph(byKey.controller, controllerGeometry());
-    addGlyph(byKey.chart, chartGeometry());
-    addGlyph(byKey.document, documentGeometry());
-    addGlyph(byKey.chat, chatGeometry());
-    addGlyph(byKey.cube, wireCubeGeometry());
-
-    // ---------- 奥行きのある粒子フィールド ----------
-    const dotCanvas = document.createElement("canvas");
-    dotCanvas.width = dotCanvas.height = 32;
-    const dctx = dotCanvas.getContext("2d");
-    dctx.fillStyle = "white";
-    dctx.beginPath();
-    dctx.arc(16, 16, 16, 0, Math.PI * 2);
-    dctx.fill();
-    const fieldCount = lowPower ? 700 : 1600;
-    const fieldPos = new Float32Array(fieldCount * 3);
-    for (let i = 0; i < fieldCount; i++) {
-      fieldPos[i * 3] = (Math.random() - 0.5) * 22;
-      fieldPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      fieldPos[i * 3 + 2] = 6 - Math.random() * 46;
-    }
-    const fieldGeo = new THREE.BufferGeometry();
-    fieldGeo.setAttribute("position", new THREE.BufferAttribute(fieldPos, 3));
-    const fieldMat = new THREE.PointsMaterial({
-      size: 0.09,
-      color: 0x009688,
-      transparent: true,
-      opacity: 0.35,
-      map: new THREE.CanvasTexture(dotCanvas),
-      depthWrite: false,
+      return arr;
     });
-    const field = new THREE.Points(fieldGeo, fieldMat);
-    scene.add(field);
+    geo.setAttribute("position", new THREE.BufferAttribute(targets[0], 3));
+    targets.forEach((arr, k) =>
+      geo.setAttribute(`aT${k}`, new THREE.BufferAttribute(arr, 3)),
+    );
+    const seeds = new Float32Array(N);
+    for (let i = 0; i < N; i++) seeds[i] = rand();
+    geo.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
-    // ---------- セクションごとの配色 ----------
-    const palettes = {
-      "hero-about": ["#009688", "#4dd0e1", "#ffc107"],
-      projects: ["#2563eb", "#22d3ee", "#a78bfa"],
-      private_works: ["#db2777", "#8b5cf6", "#ffc107"],
-      links: ["#0d9488", "#38bdf8", "#facc15"],
-      contact: ["#009688", "#4dd0e1", "#ffc107"],
+    const uniforms = {
+      uTime: { value: 0 },
+      uW: { value: new THREE.Vector4(1, 0, 0, 0) },
+      uScatter: { value: 1 },
+      uMouse: { value: new THREE.Vector3(99, 99, 99) },
+      uMouseStrength: { value: 0 },
+      uAlpha: { value: 0.85 },
+      uSize: { value: 2.4 },
+      uPR: { value: renderer.getPixelRatio() },
+      uInk: { value: new THREE.Color("#2a2a28") },
+      uAccent: { value: new THREE.Color("#00897b") },
     };
-    const target = {
-      a: new THREE.Color(),
-      b: new THREE.Color(),
-      c: new THREE.Color(),
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: /* glsl */ `
+        attribute vec3 aT0;
+        attribute vec3 aT1;
+        attribute vec3 aT2;
+        attribute vec3 aT3;
+        attribute float aSeed;
+        uniform vec4 uW;
+        uniform float uTime;
+        uniform float uScatter;
+        uniform vec3 uMouse;
+        uniform float uMouseStrength;
+        uniform float uSize;
+        uniform float uPR;
+        varying float vSeed;
+        varying float vDepth;
+        void main(){
+          vec3 p=aT0*uW.x+aT1*uW.y+aT2*uW.z+aT3*uW.w;
+          // 信号面はゆっくり波打たせる
+          p.y+=uW.y*0.18*sin(p.x*1.6+uTime*0.9);
+          // 粒子が流れるような揺らぎ。形が切り替わる途中は大きく散る
+          float amp=0.025+uScatter*(0.35+aSeed*1.1);
+          p+=vec3(
+            sin(uTime*0.55+aSeed*31.0+p.y*1.7),
+            cos(uTime*0.47+aSeed*17.0+p.x*1.3),
+            sin(uTime*0.51+aSeed*11.0+p.z*1.5)
+          )*amp;
+          // ポインタの周りの粒子はよける
+          vec3 d=p-uMouse;
+          float dist=length(d);
+          p+=normalize(d+1e-4)*smoothstep(1.1,0.0,dist)*0.45*uMouseStrength;
+          vSeed=aSeed;
+          vec4 mv=modelViewMatrix*vec4(p,1.0);
+          vDepth=clamp((-mv.z-6.0)/6.0,0.0,1.0);
+          gl_PointSize=uSize*(0.55+aSeed*0.9)*uPR*(9.0/-mv.z);
+          gl_Position=projectionMatrix*mv;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uAlpha;
+        uniform vec3 uInk;
+        uniform vec3 uAccent;
+        varying float vSeed;
+        varying float vDepth;
+        void main(){
+          float d=length(gl_PointCoord-0.5);
+          if(d>0.5) discard;
+          vec3 col=mix(uInk,uAccent,step(0.86,vSeed));
+          // 奥の粒子ほど淡く
+          float a=uAlpha*(1.0-vDepth*0.65)*smoothstep(0.5,0.3,d);
+          gl_FragColor=vec4(col,a);
+        }
+      `,
+    });
+
+    const points = new THREE.Points(geo, material);
+    points.frustumCulled = false;
+    const group = new THREE.Group();
+    group.add(points);
+    scene.add(group);
+
+    // ---------- セクションごとの形と配置 ----------
+    // nx, ny: 画面を -1〜1 に正規化した位置 / s: 大きさ / a: 濃さ
+    const plan = {
+      top: { shape: 0, d: [0.5, 0.02, 1, 0.9], m: [0, -0.6, 0.5, 0.7] },
+      "hero-about": {
+        shape: 1,
+        d: [0.8, -0.55, 0.75, 0.3],
+        m: [0.3, 0.6, 0.45, 0.18],
+      },
+      projects: {
+        shape: 2,
+        d: [0.78, 0, 0.82, 0.4],
+        m: [0.7, 0.5, 0.4, 0.2],
+      },
+      private_works: {
+        shape: 3,
+        d: [1.02, 0.05, 0.55, 0.2],
+        m: [0.9, 0.62, 0.34, 0.14],
+      },
+      links: {
+        shape: 1,
+        d: [0.72, -0.2, 0.8, 0.35],
+        m: [0.3, 0.6, 0.45, 0.18],
+      },
+      contact: { shape: 0, d: [0.55, 0, 0.8, 0.55], m: [0.3, 0.5, 0.45, 0.3] },
     };
-    const sectionEls = Object.keys(palettes)
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    function pickPalette() {
-      const mid = window.innerHeight * 0.5;
-      let current = sectionEls[0];
-      for (const el of sectionEls) {
-        if (el.getBoundingClientRect().top < mid) current = el;
-      }
-      const [a, b, c] = palettes[current.id];
-      target.a.set(a);
-      target.b.set(b);
-      target.c.set(c);
+    const sectionIds = Object.keys(plan);
+    const sectionEls = sectionIds.map((id) => document.getElementById(id));
+    let currentId = "top";
+    function pickSection() {
+      const mid = window.innerHeight * 0.45;
+      let id = "top";
+      sectionEls.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < mid) id = sectionIds[i];
+      });
+      currentId = id;
     }
-    pickPalette();
-    colors.uColorA.value.copy(target.a);
-    colors.uColorB.value.copy(target.b);
-    colors.uColorC.value.copy(target.c);
 
     // ---------- 入力 ----------
     const pointer = new THREE.Vector2(0, 0);
     const pointerSmooth = new THREE.Vector2(0, 0);
-    const raycaster = new THREE.Raycaster();
+    let pointerActive = false;
     window.addEventListener(
       "pointermove",
       (e) => {
@@ -2164,141 +1894,118 @@
           (e.clientX / window.innerWidth) * 2 - 1,
           -(e.clientY / window.innerHeight) * 2 + 1,
         );
+        pointerActive = e.pointerType === "mouse";
       },
       { passive: true },
     );
+    document.addEventListener("pointerleave", () => (pointerActive = false));
 
-    let scrollY = window.scrollY;
     let scrollVel = 0;
+    let lastScroll = window.scrollY;
     window.addEventListener(
       "scroll",
       () => {
-        scrollVel += window.scrollY - scrollY;
-        scrollY = window.scrollY;
-        pickPalette();
-        if (reducedMotion) render(0);
+        scrollVel += window.scrollY - lastScroll;
+        lastScroll = window.scrollY;
+        pickSection();
+        if (reducedMotion) snapAndRender();
       },
       { passive: true },
     );
+    pickSection();
 
     // ---------- 描画 ----------
     const clock = new THREE.Clock();
     const lerp = THREE.MathUtils.lerp;
-    const tmp = new THREE.Vector3();
-    let heroP = 0;
+    const targetW = new THREE.Vector4();
+    const raycaster = new THREE.Raycaster();
+    const plane = new THREE.Plane();
+    const hit = new THREE.Vector3();
+    const groupWorld = new THREE.Vector3();
+    const layout = { x: 0, y: 0, s: 1, a: 0.85 };
+    let rotY = 0;
+    let intro = reducedMotion ? 0 : 1;
 
-    function render(dt) {
+    function targetLayout() {
+      const p = plan[currentId];
+      const [nx, ny, s, a] = isSmall() ? p.m : p.d;
+      const halfH = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * CAM_Z;
+      const halfW = halfH * camera.aspect;
+      return { x: nx * halfW, y: ny * halfH, s, a, shape: p.shape };
+    }
+
+    function update(dt, snap) {
       const t = clock.elapsedTime;
-      shared.uTime.value = t;
+      uniforms.uTime.value = reducedMotion ? 0 : t;
+      const goal = targetLayout();
+      const k = snap ? 1 : 1 - Math.exp(-dt * 2.2);
 
-      const targetP = Math.min(scrollY / window.innerHeight, 1);
-      heroP = reducedMotion
-        ? targetP
-        : lerp(heroP, targetP, 1 - Math.exp(-dt * 6));
-      const p = heroP;
-
-      const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 2.5);
-      colors.uColorA.value.lerp(target.a, k);
-      colors.uColorB.value.lerp(target.b, k);
-      colors.uColorC.value.lerp(target.c, k);
-
-      pointerSmooth.lerp(pointer, reducedMotion ? 1 : 1 - Math.exp(-dt * 4));
+      targetW.set(0, 0, 0, 0).setComponent(goal.shape, 1);
+      uniforms.uW.value.lerp(targetW, k);
+      const w = uniforms.uW.value;
+      const settled = Math.max(w.x, w.y, w.z, w.w);
+      intro = Math.max(intro - dt * 0.45, 0);
       scrollVel *= Math.exp(-dt * 4);
-      const velBoost = Math.min(Math.abs(scrollVel) / 400, 1);
+      const velBoost = Math.min(Math.abs(scrollVel) / 600, 1);
+      uniforms.uScatter.value = snap
+        ? 0
+        : Math.max((1 - settled) * 2.2, intro * intro) + velBoost * 0.15;
 
-      const small = isSmall();
-      const aspect = window.innerWidth / window.innerHeight;
-      const tanHalf = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+      layout.x = lerp(layout.x, goal.x, k);
+      layout.y = lerp(layout.y, goal.y, k);
+      layout.s = lerp(layout.s, goal.s, k);
+      layout.a = lerp(layout.a, goal.a, k);
+      group.position.set(layout.x, layout.y, 0);
+      group.scale.setScalar(layout.s * (isSmall() ? 0.85 : 1));
+      uniforms.uAlpha.value = layout.a;
+
+      pointerSmooth.lerp(pointer, snap ? 1 : 1 - Math.exp(-dt * 3));
+      if (!reducedMotion) rotY += dt * (0.08 + velBoost * 0.6);
+      const tiltX = w.y * 0.55 + w.w * 0.35;
+      group.rotation.set(
+        tiltX - pointerSmooth.y * 0.18,
+        rotY + pointerSmooth.x * 0.3 + w.w * 0.6,
+        w.z * 0.12,
+      );
+
+      // ポインタ位置を粒子群のローカル座標に変換して、周りの粒子をよけさせる
+      group.updateMatrixWorld();
+      group.getWorldPosition(groupWorld);
+      plane.setFromNormalAndCoplanarPoint(
+        camera.getWorldDirection(hit).negate(),
+        groupWorld,
+      );
       raycaster.setFromCamera(pointer, camera);
-
-      for (const g of glyphs) {
-        const s = g.spec;
-        const [hero, side] = small ? smallSpecs[s.key] : [s.hero, s.side];
-        const dist = -s.z;
-        const halfH = tanHalf * dist;
-        const halfW = halfH * aspect;
-        const nx = lerp(hero[0], side[0], p);
-        const ny = lerp(hero[1], side[1], p);
-        // ゆっくり上下に漂う + 奥のものほど大きくずれる視差
-        const bob = reducedMotion ? 0 : Math.sin(t * 0.8 + g.phase) * 0.18;
-        const par = dist / 10;
-        g.group.position.set(
-          nx * halfW - pointerSmooth.x * 0.35 * par,
-          ny * halfH + bob - pointerSmooth.y * 0.25 * par,
-          s.z,
-        );
-
-        // ポインタが重なったら膨らんで速く回る
-        g.group.getWorldPosition(tmp);
-        g.sphere.set(tmp, g.group.scale.x);
-        const over = p < 0.6 && raycaster.ray.intersectsSphere(g.sphere);
-        g.hover = lerp(g.hover, over ? 1 : 0, 1 - Math.exp(-dt * 6));
-        g.appear = Math.min(g.appear + dt * 0.8, 1);
-        const ease = 1 - Math.pow(1 - g.appear, 3);
-
-        const base = (small ? 0.62 : 1) * s.size;
-        g.group.scale.setScalar(
-          base * lerp(1, 0.75, p) * (1 + g.hover * 0.15) * ease,
-        );
-
-        // 基本は正面を向いたままゆらゆら揺れ、ホバーで1回転する
-        const sway = reducedMotion ? 0 : 1;
-        const swayAmp = 1 + velBoost * 0.6;
-        if (g.hover > 0.5) {
-          g.spin += dt * 7;
-        } else {
-          const rest = Math.round(g.spin / (Math.PI * 2)) * Math.PI * 2;
-          g.spin = lerp(g.spin, rest, 1 - Math.exp(-dt * 3));
-        }
-        const tilt = s.tilt || [0, 0];
-        g.group.rotation.set(
-          tilt[0] +
-            sway * Math.sin(t * 0.45 + g.phase * 1.3) * 0.22 * swayAmp -
-            pointerSmooth.y * 0.3,
-          tilt[1] +
-            sway * Math.sin(t * 0.5 + g.phase) * 0.55 * swayAmp +
-            pointerSmooth.x * 0.4 +
-            g.spin +
-            (s.key === "cube" ? t * 0.25 * sway : 0),
-          sway * Math.sin(t * 0.35 + g.phase * 0.7) * 0.08,
-        );
-
-        g.uniforms.uGlow.value = g.hover;
-        g.uniforms.uOpacity.value = lerp(0.95, 0.12, Math.min(p * 1.2, 1));
-        g.pointUniforms.uExplode.value = lerp(0, 0.6, p);
-        g.pointUniforms.uPointOpacity.value = lerp(
-          0,
-          0.6,
-          Math.min(p * 1.5, 1),
-        );
+      if (raycaster.ray.intersectPlane(plane, hit)) {
+        uniforms.uMouse.value.copy(group.worldToLocal(hit));
       }
-
-      // カメラはスクロールに合わせて粒子フィールドの奥へ進む
-      const docH = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1,
+      uniforms.uMouseStrength.value = lerp(
+        uniforms.uMouseStrength.value,
+        pointerActive && !reducedMotion ? 1 : 0,
+        snap ? 1 : 1 - Math.exp(-dt * 4),
       );
-      const pageP = scrollY / docH;
-      camera.position.set(
-        pointerSmooth.x * 0.5,
-        pointerSmooth.y * 0.35,
-        8 - pageP * 30,
-      );
-      field.rotation.z = t * 0.01 + pageP * 0.6;
-      fieldMat.color.copy(colors.uColorA.value);
 
       renderer.render(scene, camera);
     }
 
-    function loop() {
-      requestAnimationFrame(loop);
-      render(Math.min(clock.getDelta(), 0.05));
+    function snapAndRender() {
+      update(0, true);
     }
 
-    ready = true;
+    function loop() {
+      requestAnimationFrame(loop);
+      update(Math.min(clock.getDelta(), 0.05), false);
+    }
+
     if (reducedMotion) {
-      render(0);
+      snapAndRender();
     } else {
+      // 最初は散らばった状態から地球儀に集まる
+      const first = targetLayout();
+      layout.x = first.x;
+      layout.y = first.y;
+      layout.s = first.s;
+      layout.a = first.a;
       loop();
     }
 
@@ -2306,46 +2013,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      if (reducedMotion) render(0);
+      if (reducedMotion) snapAndRender();
     });
   }
-</script>
-
-<script>
-  // Business history / Private Works のカードをポインタに合わせて立体的に傾ける
-  (() => {
-    const canHover = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (!canHover || reduced) return;
-
-    const cards = document.querySelectorAll(
-      "#projects .grid > div, #private_works .grid > div",
-    );
-    const MAX = 7;
-    cards.forEach((card) => {
-      card.classList.add("tilt-card");
-      const glare = document.createElement("span");
-      glare.className = "tilt-glare";
-      glare.setAttribute("aria-hidden", "true");
-      card.appendChild(glare);
-
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.classList.add("is-tilting");
-        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * MAX}deg) rotateY(${(x - 0.5) * MAX}deg) translateY(-4px)`;
-        card.style.setProperty("--gx", `${x * 100}%`);
-        card.style.setProperty("--gy", `${y * 100}%`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.classList.remove("is-tilting");
-        card.style.transform = "";
-      });
-    });
-  })();
 </script>
