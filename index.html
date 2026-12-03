@@ -1605,12 +1605,11 @@
 
 <script type="module">
   import * as THREE from "three";
-  import { FontLoader } from "three/addons/loaders/FontLoader.js";
-  import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
   import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
   import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 
-  // ヒーローの背後に技術記号 (</>, { }, DB, クラウド, CPU, 歯車, ニューラルネット) を浮かべる。
+  // ヒーローの背後に、経歴と個人開発にちなんだ記号を浮かべる
+  // (VR ゴーグル, ゲームコントローラー, 棒グラフ, 書類とチェック, 吹き出し, ワイヤーフレームの立方体, DB)。
   // スクロールすると記号は画面の端へ退きながら粒子に分解し、セクションごとに色が変わる。
   const container = document.getElementById("three-bg");
   const reducedMotion = window.matchMedia(
@@ -1671,6 +1670,46 @@
         }),
       );
 
+    const box = (w, h, d, x = 0, y = 0, z = 0, rz = 0) => {
+      const g = new THREE.BoxGeometry(w, h, d);
+      if (rz) g.rotateZ(rz);
+      g.translate(x, y, z);
+      return g;
+    };
+    const ball = (r, x, y, z) => {
+      const g = new THREE.SphereGeometry(r, 20, 14);
+      g.translate(x, y, z);
+      return g;
+    };
+    function roundedRect(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2;
+      const y = -h / 2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return s;
+    }
+    const extrude = (shape, depth) => {
+      const g = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.06,
+        bevelSize: 0.05,
+        bevelSegments: 3,
+        curveSegments: 16,
+      });
+      g.translate(0, 0, -depth / 2);
+      return g;
+    };
+
+    // データ基盤: 円柱を3段重ねたデータベース
     function databaseGeometry() {
       const disks = [];
       for (let i = 0; i < 3; i++) {
@@ -1681,127 +1720,113 @@
       return merge(disks);
     }
 
-    function cloudGeometry() {
-      const parts = [
-        [-0.65, 0, 0, 0.55],
-        [0.05, 0.3, 0, 0.78],
-        [0.7, 0.02, 0, 0.6],
-      ].map(([x, y, z, r]) => {
-        const s = new THREE.SphereGeometry(r, 40, 24);
-        s.translate(x, y, z);
-        return s;
-      });
-      const base = new THREE.CapsuleGeometry(0.42, 1.35, 8, 24);
-      base.rotateZ(Math.PI / 2);
-      base.translate(0.02, -0.15, 0);
-      parts.push(base);
+    // VR プラットフォーム: ゴーグル
+    function vrGeometry() {
+      const body = roundedRect(2.2, 1.15, 0.42);
+      const front = extrude(body, 0.55);
+      const parts = [front];
+      for (const x of [-0.52, 0.52]) {
+        const lens = new THREE.CylinderGeometry(0.3, 0.34, 0.16, 32);
+        lens.rotateX(Math.PI / 2);
+        lens.translate(x, 0.02, 0.38);
+        parts.push(lens);
+      }
+      const strap = new THREE.TorusGeometry(1.15, 0.07, 10, 40, Math.PI);
+      strap.rotateX(Math.PI / 2);
+      strap.translate(0, 0, -0.25);
+      parts.push(strap);
       return merge(parts);
     }
 
-    function chipGeometry() {
-      const parts = [new THREE.BoxGeometry(1.6, 1.6, 0.22)];
-      const core = new THREE.BoxGeometry(0.8, 0.8, 0.14);
-      core.translate(0, 0, 0.17);
-      parts.push(core);
-      for (let i = 0; i < 5; i++) {
-        const o = -0.56 + i * 0.28;
-        for (const [x, y, w, h] of [
-          [o, 0.95, 0.1, 0.32],
-          [o, -0.95, 0.1, 0.32],
-          [0.95, o, 0.32, 0.1],
-          [-0.95, o, 0.32, 0.1],
-        ]) {
-          const pin = new THREE.BoxGeometry(w, h, 0.08);
-          pin.translate(x, y, 0);
-          parts.push(pin);
-        }
+    // 個人開発のゲーム: コントローラー
+    function controllerGeometry() {
+      const body = new THREE.CapsuleGeometry(0.55, 1.3, 8, 24);
+      body.rotateZ(Math.PI / 2);
+      const parts = [body];
+      for (const sx of [-1, 1]) {
+        const grip = new THREE.CapsuleGeometry(0.42, 0.55, 8, 20);
+        grip.rotateZ(sx * 0.55);
+        grip.translate(sx * 0.85, -0.45, 0);
+        parts.push(grip);
+      }
+      parts.forEach((g) => g.scale(1, 1, 0.6));
+      // 十字キーと4つのボタン
+      parts.push(box(0.42, 0.13, 0.12, -0.7, 0.05, 0.36));
+      parts.push(box(0.13, 0.42, 0.12, -0.7, 0.05, 0.36));
+      for (const [x, y] of [
+        [0.7, 0.22],
+        [0.7, -0.12],
+        [0.53, 0.05],
+        [0.87, 0.05],
+      ]) {
+        parts.push(ball(0.09, x, y, 0.33));
       }
       return merge(parts);
     }
 
-    function gearGeometry() {
-      const teeth = 10;
-      const shape = new THREE.Shape();
-      const rOut = 1;
-      const rIn = 0.8;
-      for (let i = 0; i < teeth; i++) {
-        const a0 = (i / teeth) * Math.PI * 2;
-        const step = (Math.PI * 2) / teeth;
-        const pts = [
-          [rIn, a0],
-          [rOut, a0 + step * 0.12],
-          [rOut, a0 + step * 0.42],
-          [rIn, a0 + step * 0.54],
-        ];
-        pts.forEach(([r, a], j) => {
-          const x = Math.cos(a) * r;
-          const y = Math.sin(a) * r;
-          if (i === 0 && j === 0) shape.moveTo(x, y);
-          else shape.lineTo(x, y);
-        });
-      }
-      shape.closePath();
-      const hole = new THREE.Path();
-      hole.absarc(0, 0, 0.34, 0, Math.PI * 2, true);
-      shape.holes.push(hole);
-      return new THREE.ExtrudeGeometry(shape, {
-        depth: 0.3,
-        bevelEnabled: true,
-        bevelThickness: 0.05,
-        bevelSize: 0.04,
-        bevelSegments: 3,
-        curveSegments: 24,
+    // 広告運用・データ分析: 伸びていく棒グラフと矢印
+    function chartGeometry() {
+      const parts = [box(2.0, 0.1, 0.4, 0, -0.05, 0)];
+      [0.5, 0.85, 1.25, 1.7].forEach((h, i) => {
+        parts.push(box(0.34, h, 0.34, -0.72 + i * 0.48, h / 2, 0));
       });
+      const shaft = new THREE.CylinderGeometry(0.05, 0.05, 1.5, 12);
+      const head = new THREE.ConeGeometry(0.16, 0.32, 20);
+      head.translate(0, 0.9, 0);
+      const arrow = merge([shaft, head]);
+      arrow.rotateZ(-0.95);
+      arrow.translate(-0.05, 1.65, 0.3);
+      parts.push(arrow);
+      return merge(parts);
     }
 
-    function neuralGeometry() {
-      // 正二十面体の頂点をノード、辺をシナプスに見立てる
-      const ico = new THREE.IcosahedronGeometry(1, 0);
-      const pos = ico.attributes.position;
-      const nodes = [];
-      for (let i = 0; i < pos.count; i++) {
-        const v = new THREE.Vector3().fromBufferAttribute(pos, i);
-        if (!nodes.some((n) => n.distanceTo(v) < 1e-3)) nodes.push(v);
-      }
-      const parts = nodes.map((n) => {
-        const s = new THREE.SphereGeometry(0.14, 20, 14);
-        s.translate(n.x, n.y, n.z);
-        return s;
+    // AI 文書レビュー: 書類とチェックマーク
+    function documentGeometry() {
+      const parts = [extrude(roundedRect(1.4, 1.85, 0.12), 0.08)];
+      [0.55, 0.3, 0.05, -0.2].forEach((y, i) => {
+        const w = i === 3 ? 0.55 : 0.95;
+        parts.push(box(w, 0.08, 0.06, -0.12 - (0.95 - w) / 2, y, 0.12));
       });
-      const edgeLen = nodes[0].distanceTo(
-        nodes
-          .slice(1)
-          .reduce((a, b) =>
-            nodes[0].distanceTo(a) < nodes[0].distanceTo(b) ? a : b,
-          ),
-      );
+      parts.push(box(0.16, 0.5, 0.16, 0.18, -0.6, 0.25, 0.8));
+      parts.push(box(0.16, 0.95, 0.16, 0.6, -0.42, 0.25, -0.6));
+      return merge(parts);
+    }
+
+    // チャットアプリ・AI エージェント: 吹き出し
+    function chatGeometry() {
+      const s = roundedRect(2.0, 1.3, 0.45);
+      const parts = [extrude(s, 0.35)];
+      const tail = new THREE.Shape();
+      tail.moveTo(-0.55, -0.55);
+      tail.lineTo(-0.75, -1.0);
+      tail.lineTo(-0.2, -0.6);
+      tail.closePath();
+      parts.push(extrude(tail, 0.35));
+      for (const x of [-0.45, 0, 0.45]) parts.push(ball(0.13, x, 0, 0.28));
+      return merge(parts);
+    }
+
+    // Blender・Three.js: 頂点が光るワイヤーフレームの立方体
+    function wireCubeGeometry() {
+      const corners = [];
+      for (const x of [-1, 1])
+        for (const y of [-1, 1])
+          for (const z of [-1, 1]) corners.push(new THREE.Vector3(x, y, z));
+      const parts = corners.map((c) => ball(0.16, c.x, c.y, c.z));
       const up = new THREE.Vector3(0, 1, 0);
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const d = nodes[i].distanceTo(nodes[j]);
-          if (Math.abs(d - edgeLen) > 1e-3) continue;
-          const c = new THREE.CylinderGeometry(0.035, 0.035, d, 8, 1);
-          const dir = nodes[j].clone().sub(nodes[i]).normalize();
+      for (let i = 0; i < corners.length; i++) {
+        for (let j = i + 1; j < corners.length; j++) {
+          const d = corners[i].distanceTo(corners[j]);
+          if (Math.abs(d - 2) > 1e-3) continue;
+          const c = new THREE.CylinderGeometry(0.05, 0.05, d, 10, 1);
+          const dir = corners[j].clone().sub(corners[i]).normalize();
           c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir));
-          const mid = nodes[i].clone().add(nodes[j]).multiplyScalar(0.5);
+          const mid = corners[i].clone().add(corners[j]).multiplyScalar(0.5);
           c.translate(mid.x, mid.y, mid.z);
           parts.push(c);
         }
       }
       return merge(parts);
-    }
-
-    function textGeometry(font, text) {
-      return new TextGeometry(text, {
-        font,
-        size: 1,
-        height: 0.32,
-        curveSegments: 8,
-        bevelEnabled: true,
-        bevelThickness: 0.05,
-        bevelSize: 0.035,
-        bevelSegments: 3,
-      });
     }
 
     // ---------- 材質: ホログラム調のガラス ----------
@@ -1885,7 +1910,8 @@
     // hero: ヒーロー表示中の位置 (画面を -1〜1 に正規化), side: スクロール後に退く位置
     const specs = [
       {
-        key: "code",
+        key: "controller",
+        tilt: [0.2, 0],
         hero: [-0.6, 0.66],
         side: [-0.93, 0.55],
         z: -9,
@@ -1894,8 +1920,7 @@
         accent: 0.0,
       },
       {
-        key: "cloud",
-        tilt: [0.15, 0],
+        key: "chat",
         hero: [0.28, 0.74],
         side: [0.93, 0.62],
         z: -10,
@@ -1914,16 +1939,18 @@
         accent: 0.6,
       },
       {
-        key: "chip",
-        hero: [-0.92, -0.3],
+        key: "vr",
+        tilt: [0.15, 0],
+        hero: [-0.85, -0.22],
         side: [-0.95, -0.1],
         z: -9,
-        size: 0.85,
+        size: 1.05,
         tint: 0.2,
         accent: 0.8,
       },
       {
-        key: "braces",
+        key: "chart",
+        tilt: [0.15, 0],
         hero: [0.84, -0.56],
         side: [0.92, -0.65],
         z: -8.5,
@@ -1932,8 +1959,8 @@
         accent: 0.3,
       },
       {
-        key: "gear",
-        hero: [-0.55, -0.9],
+        key: "document",
+        hero: [-0.5, -0.86],
         side: [-0.92, -0.7],
         z: -10,
         size: 0.8,
@@ -1941,7 +1968,8 @@
         accent: 0.5,
       },
       {
-        key: "neural",
+        key: "cube",
+        tilt: [0.45, 0.6],
         hero: [0.0, 0.0],
         side: [0.0, 1.2],
         z: -11,
@@ -1951,11 +1979,11 @@
       },
     ];
     const smallSpecs = {
-      code: [
+      controller: [
         [-0.55, 0.82],
         [-0.9, 0.5],
       ],
-      cloud: [
+      chat: [
         [0.55, 0.84],
         [0.9, 0.6],
       ],
@@ -1963,19 +1991,19 @@
         [0.88, 0.25],
         [0.95, 0.0],
       ],
-      chip: [
+      vr: [
         [-0.88, -0.1],
         [-0.95, -0.2],
       ],
-      braces: [
+      chart: [
         [0.6, -0.86],
         [0.9, -0.7],
       ],
-      gear: [
+      document: [
         [-0.5, -0.88],
         [-0.9, -0.75],
       ],
-      neural: [
+      cube: [
         [0.0, 0.2],
         [0.0, 1.3],
       ],
@@ -2058,17 +2086,12 @@
 
     const byKey = Object.fromEntries(specs.map((s) => [s.key, s]));
     addGlyph(byKey.database, databaseGeometry());
-    addGlyph(byKey.cloud, cloudGeometry());
-    addGlyph(byKey.chip, chipGeometry());
-    addGlyph(byKey.gear, gearGeometry());
-    addGlyph(byKey.neural, neuralGeometry());
-    new FontLoader().load(
-      "https://unpkg.com/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json",
-      (font) => {
-        addGlyph(byKey.code, textGeometry(font, "</>"));
-        addGlyph(byKey.braces, textGeometry(font, "{ }"));
-      },
-    );
+    addGlyph(byKey.vr, vrGeometry());
+    addGlyph(byKey.controller, controllerGeometry());
+    addGlyph(byKey.chart, chartGeometry());
+    addGlyph(byKey.document, documentGeometry());
+    addGlyph(byKey.chat, chatGeometry());
+    addGlyph(byKey.cube, wireCubeGeometry());
 
     // ---------- 奥行きのある粒子フィールド ----------
     const dotCanvas = document.createElement("canvas");
@@ -2236,7 +2259,7 @@
             sway * Math.sin(t * 0.5 + g.phase) * 0.55 * swayAmp +
             pointerSmooth.x * 0.4 +
             g.spin +
-            (s.key === "neural" ? t * 0.25 * sway : 0),
+            (s.key === "cube" ? t * 0.25 * sway : 0),
           sway * Math.sin(t * 0.35 + g.phase * 0.7) * 0.08,
         );
 
