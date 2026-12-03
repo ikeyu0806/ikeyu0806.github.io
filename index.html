@@ -1534,6 +1534,36 @@
     opacity: 1;
     transform: translateY(0);
   }
+  /* カードの立体ホバー */
+  .tilt-card {
+    position: relative;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.5s ease;
+    will-change: transform;
+  }
+  .tilt-card.is-tilting {
+    transition:
+      transform 0.08s linear,
+      box-shadow 0.3s ease;
+    box-shadow: 0 18px 40px -18px rgba(0, 150, 136, 0.45);
+  }
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(0, 150, 136, 0.14),
+      transparent 60%
+    );
+  }
+  .tilt-card.is-tilting .tilt-glare {
+    opacity: 1;
+  }
 </style>
 
 <script>
@@ -1575,63 +1605,452 @@
 <script type="module">
   import * as THREE from "three";
 
+  // ヒーローの有機的なブロブ + 奥行きのある粒子フィールド。
+  // スクロールでブロブが右へ退き、粒子に分解しながらセクションごとに色を変える。
   const container = document.getElementById("three-bg");
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(
-    75,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000,
-  );
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const isSmall = () => window.innerWidth < 1024;
+  const lowPower =
+    window.innerWidth < 768 || navigator.hardwareConcurrency <= 4;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  container.appendChild(renderer.domElement);
-
-  // --- 粒子生成 (丸いテクスチャ) ---
-  const canvas = document.createElement("canvas");
-  canvas.width = 32;
-  canvas.height = 32;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "white";
-  ctx.beginPath();
-  ctx.arc(16, 16, 16, 0, Math.PI * 2);
-  ctx.fill();
-  const texture = new THREE.CanvasTexture(canvas);
-
-  const particlesGeometry = new THREE.BufferGeometry();
-  const count = 1000;
-  const positions = new Float32Array(count * 3);
-  for (let i = 0; i < count * 3; i++) positions[i] = (Math.random() - 0.5) * 15;
-  particlesGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(positions, 3),
-  );
-
-  const particlesMaterial = new THREE.PointsMaterial({
-    size: 0.15,
-    color: 0x009688,
-    transparent: true,
-    opacity: 0.3,
-    map: texture,
-    depthWrite: false,
-  });
-
-  const particles = new THREE.Points(particlesGeometry, particlesMaterial);
-  scene.add(particles);
-  camera.position.z = 5;
-
-  function animate() {
-    requestAnimationFrame(animate);
-    particles.rotation.y += 0.001;
-    renderer.render(scene, camera);
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    // WebGL が使えない環境では背景なしで表示する
+    renderer = null;
   }
-  animate();
 
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100,
+    );
+    camera.position.set(0, 0, 8);
+    scene.add(camera);
+
+    // ---------- 共通のノイズ (Ashima Arts simplex noise, MIT) ----------
+    const noiseGLSL = /* glsl */ `
+      vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+      vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+      vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+      vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+      float snoise(vec3 v){
+        const vec2 C=vec2(1.0/6.0,1.0/3.0);
+        const vec4 D=vec4(0.0,0.5,1.0,2.0);
+        vec3 i=floor(v+dot(v,C.yyy));
+        vec3 x0=v-i+dot(i,C.xxx);
+        vec3 g=step(x0.yzx,x0.xyz);
+        vec3 l=1.0-g;
+        vec3 i1=min(g.xyz,l.zxy);
+        vec3 i2=max(g.xyz,l.zxy);
+        vec3 x1=x0-i1+C.xxx;
+        vec3 x2=x0-i2+C.yyy;
+        vec3 x3=x0-D.yyy;
+        i=mod289(i);
+        vec4 p=permute(permute(permute(
+          i.z+vec4(0.0,i1.z,i2.z,1.0))
+          +i.y+vec4(0.0,i1.y,i2.y,1.0))
+          +i.x+vec4(0.0,i1.x,i2.x,1.0));
+        float n_=0.142857142857;
+        vec3 ns=n_*D.wyz-D.xzx;
+        vec4 j=p-49.0*floor(p*ns.z*ns.z);
+        vec4 x_=floor(j*ns.z);
+        vec4 y_=floor(j-7.0*x_);
+        vec4 x=x_*ns.x+ns.yyyy;
+        vec4 y=y_*ns.x+ns.yyyy;
+        vec4 h=1.0-abs(x)-abs(y);
+        vec4 b0=vec4(x.xy,y.xy);
+        vec4 b1=vec4(x.zw,y.zw);
+        vec4 s0=floor(b0)*2.0+1.0;
+        vec4 s1=floor(b1)*2.0+1.0;
+        vec4 sh=-step(h,vec4(0.0));
+        vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;
+        vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+        vec3 p0=vec3(a0.xy,h.x);
+        vec3 p1=vec3(a0.zw,h.y);
+        vec3 p2=vec3(a1.xy,h.z);
+        vec3 p3=vec3(a1.zw,h.w);
+        vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+        p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+        vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);
+        m=m*m;
+        return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+      }
+
+      uniform float uTime;
+      uniform float uAmp;
+      uniform float uFreq;
+      uniform vec3 uFlow;
+
+      float field(vec3 n){
+        float a=snoise(n*uFreq+uFlow+vec3(0.0,uTime*0.22,0.0));
+        float b=snoise(n*uFreq*2.4-uFlow*0.6+vec3(uTime*0.14));
+        return a*uAmp+b*uAmp*0.3;
+      }
+      vec3 displace(vec3 p){
+        vec3 n=normalize(p);
+        return n*(1.0+field(n));
+      }
+    `;
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uAmp: { value: 0.18 },
+      uFreq: { value: 1.15 },
+      uFlow: { value: new THREE.Vector3() },
+      uOpacity: { value: 1 },
+      uColorA: { value: new THREE.Color("#009688") },
+      uColorB: { value: new THREE.Color("#4dd0e1") },
+      uColorC: { value: new THREE.Color("#ffc107") },
+    };
+
+    // ---------- ブロブ本体 ----------
+    const blobMaterial = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      vertexShader: /* glsl */ `
+        ${noiseGLSL}
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        varying float vNoise;
+        void main(){
+          vec3 n=normalize(position);
+          vec3 t=normalize(cross(n,abs(n.y)<0.99?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0)));
+          vec3 b=cross(n,t);
+          float e=0.012;
+          vec3 p0=displace(position);
+          vec3 p1=displace(position+t*e);
+          vec3 p2=displace(position+b*e);
+          vec3 dn=normalize(cross(p1-p0,p2-p0));
+          vNoise=field(n)/max(uAmp,0.001);
+          vNormal=normalize(normalMatrix*dn);
+          vec4 mv=modelViewMatrix*vec4(p0,1.0);
+          vViewPos=mv.xyz;
+          gl_Position=projectionMatrix*mv;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uOpacity;
+        uniform vec3 uColorA;
+        uniform vec3 uColorB;
+        uniform vec3 uColorC;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        varying float vNoise;
+        void main(){
+          vec3 n=normalize(vNormal);
+          vec3 v=normalize(-vViewPos);
+          vec3 L=normalize(vec3(0.45,0.85,0.55));
+          float h=vNoise*0.5+0.5;
+          float fres=pow(1.0-max(dot(n,v),0.0),2.2);
+          vec3 base=mix(uColorA,uColorB,smoothstep(0.15,0.85,h+n.y*0.35));
+          base=mix(base,uColorC,smoothstep(0.62,1.0,h-n.y*0.2)*0.75);
+          vec3 irid=0.5+0.5*cos(6.28318*(fres*0.9+h*0.35+vec3(0.0,0.33,0.67)));
+          float diff=max(dot(n,L),0.0);
+          float spec=pow(max(dot(reflect(-L,n),v),0.0),40.0);
+          vec3 col=base*(0.62+0.5*diff)+irid*fres*0.35+vec3(spec*0.5)+fres*0.3;
+          col=mix(col,vec3(1.0),0.12);
+          gl_FragColor=vec4(col,uOpacity);
+        }
+      `,
+    });
+    const blob = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1, lowPower ? 28 : 56),
+      blobMaterial,
+    );
+
+    // ---------- ブロブが分解した粒子 ----------
+    const shellGeo = new THREE.IcosahedronGeometry(1, lowPower ? 9 : 14);
+    const shellCount = shellGeo.attributes.position.count;
+    const seeds = new Float32Array(shellCount);
+    for (let i = 0; i < shellCount; i++) seeds[i] = Math.random();
+    shellGeo.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
+    const shellUniforms = {
+      ...uniforms,
+      uExplode: { value: 0 },
+      uPointOpacity: { value: 0 },
+      uPixelRatio: { value: renderer.getPixelRatio() },
+    };
+    const shell = new THREE.Points(
+      shellGeo,
+      new THREE.ShaderMaterial({
+        uniforms: shellUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: /* glsl */ `
+          ${noiseGLSL}
+          uniform float uExplode;
+          uniform float uPixelRatio;
+          attribute float aSeed;
+          varying float vSeed;
+          void main(){
+            vec3 n=normalize(position);
+            vec3 p=displace(position);
+            p+=n*uExplode*(0.4+aSeed*1.6);
+            p+=vec3(sin(uTime*0.6+aSeed*20.0),cos(uTime*0.5+aSeed*13.0),0.0)*uExplode*0.15;
+            vSeed=aSeed;
+            vec4 mv=modelViewMatrix*vec4(p,1.0);
+            gl_PointSize=(3.0+aSeed*4.0)*uPixelRatio*(6.0/-mv.z);
+            gl_Position=projectionMatrix*mv;
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform float uPointOpacity;
+          uniform vec3 uColorA;
+          uniform vec3 uColorB;
+          uniform vec3 uColorC;
+          varying float vSeed;
+          void main(){
+            float d=length(gl_PointCoord-0.5);
+            if(d>0.5) discard;
+            vec3 col=mix(uColorA,uColorB,vSeed);
+            col=mix(col,uColorC,step(0.85,vSeed));
+            gl_FragColor=vec4(col,uPointOpacity*smoothstep(0.5,0.2,d));
+          }
+        `,
+      }),
+    );
+
+    const blobGroup = new THREE.Group();
+    blobGroup.add(blob, shell);
+    camera.add(blobGroup);
+
+    // ---------- 奥行きのある粒子フィールド ----------
+    const dotCanvas = document.createElement("canvas");
+    dotCanvas.width = dotCanvas.height = 32;
+    const dctx = dotCanvas.getContext("2d");
+    dctx.fillStyle = "white";
+    dctx.beginPath();
+    dctx.arc(16, 16, 16, 0, Math.PI * 2);
+    dctx.fill();
+    const fieldCount = lowPower ? 700 : 1600;
+    const fieldPos = new Float32Array(fieldCount * 3);
+    for (let i = 0; i < fieldCount; i++) {
+      fieldPos[i * 3] = (Math.random() - 0.5) * 22;
+      fieldPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+      fieldPos[i * 3 + 2] = 6 - Math.random() * 46;
+    }
+    const fieldGeo = new THREE.BufferGeometry();
+    fieldGeo.setAttribute("position", new THREE.BufferAttribute(fieldPos, 3));
+    const fieldMat = new THREE.PointsMaterial({
+      size: 0.09,
+      color: 0x009688,
+      transparent: true,
+      opacity: 0.35,
+      map: new THREE.CanvasTexture(dotCanvas),
+      depthWrite: false,
+    });
+    const field = new THREE.Points(fieldGeo, fieldMat);
+    scene.add(field);
+
+    // ---------- セクションごとの配色 ----------
+    const palettes = {
+      "hero-about": ["#009688", "#4dd0e1", "#ffc107"],
+      projects: ["#2563eb", "#22d3ee", "#a78bfa"],
+      private_works: ["#db2777", "#8b5cf6", "#ffc107"],
+      links: ["#0d9488", "#38bdf8", "#facc15"],
+      contact: ["#009688", "#4dd0e1", "#ffc107"],
+    };
+    const target = {
+      a: new THREE.Color(),
+      b: new THREE.Color(),
+      c: new THREE.Color(),
+    };
+    const sectionEls = Object.keys(palettes)
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    function pickPalette() {
+      const mid = window.innerHeight * 0.5;
+      let current = sectionEls[0];
+      for (const el of sectionEls) {
+        if (el.getBoundingClientRect().top < mid) current = el;
+      }
+      const [a, b, c] = palettes[current.id];
+      target.a.set(a);
+      target.b.set(b);
+      target.c.set(c);
+    }
+    pickPalette();
+    uniforms.uColorA.value.copy(target.a);
+    uniforms.uColorB.value.copy(target.b);
+    uniforms.uColorC.value.copy(target.c);
+
+    // ---------- 入力 ----------
+    const pointer = new THREE.Vector2(0, 0);
+    const pointerSmooth = new THREE.Vector2(0, 0);
+    let hoverBoost = 0;
+    const raycaster = new THREE.Raycaster();
+    const blobSphere = new THREE.Sphere();
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        pointer.set(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1,
+        );
+      },
+      { passive: true },
+    );
+
+    let scrollY = window.scrollY;
+    let scrollVel = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        scrollVel += window.scrollY - scrollY;
+        scrollY = window.scrollY;
+        pickPalette();
+        if (reducedMotion) render(0);
+      },
+      { passive: true },
+    );
+
+    // ---------- 描画 ----------
+    const clock = new THREE.Clock();
+    const lerp = THREE.MathUtils.lerp;
+    const tmp = new THREE.Vector3();
+    let heroP = 0;
+    let rotY = 0;
+
+    function layout(p) {
+      // p: 0 = ページ最上部, 1 = ヒーローを1画面ぶん通過
+      const small = isSmall();
+      const aspect = window.innerWidth / window.innerHeight;
+      const halfW = Math.tan(THREE.MathUtils.degToRad(22.5)) * 8 * aspect;
+      const startX = small ? 0 : 0;
+      const endX = small ? halfW * 0.55 : halfW * 0.78;
+      blobGroup.position.set(
+        lerp(startX, endX, p),
+        lerp(small ? 1.2 : 0.35, small ? 1.8 : 0.9, p),
+        -8,
+      );
+      const s = lerp(small ? 1.15 : 2.35, small ? 0.95 : 1.45, p);
+      blobGroup.scale.setScalar(s);
+      uniforms.uOpacity.value = lerp(0.92, 0.18, Math.min(p * 1.2, 1));
+      shellUniforms.uExplode.value = lerp(0, 0.55, p);
+      shellUniforms.uPointOpacity.value = lerp(0.0, 0.6, Math.min(p * 1.5, 1));
+    }
+
+    function render(dt) {
+      const t = clock.elapsedTime;
+      uniforms.uTime.value = t;
+
+      const targetP = Math.min(scrollY / window.innerHeight, 1);
+      heroP = reducedMotion
+        ? targetP
+        : lerp(heroP, targetP, 1 - Math.exp(-dt * 6));
+      layout(heroP);
+
+      const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 2.5);
+      uniforms.uColorA.value.lerp(target.a, k);
+      uniforms.uColorB.value.lerp(target.b, k);
+      uniforms.uColorC.value.lerp(target.c, k);
+
+      pointerSmooth.lerp(pointer, reducedMotion ? 1 : 1 - Math.exp(-dt * 4));
+
+      // ポインタがブロブに重なったら波打たせる
+      raycaster.setFromCamera(pointer, camera);
+      blobGroup.getWorldPosition(tmp);
+      blobSphere.set(tmp, blobGroup.scale.x * 1.05);
+      const over = raycaster.ray.intersectsSphere(blobSphere) && heroP < 0.6;
+      hoverBoost = lerp(hoverBoost, over ? 1 : 0, 1 - Math.exp(-dt * 5));
+
+      scrollVel *= Math.exp(-dt * 4);
+      const velBoost = Math.min(Math.abs(scrollVel) / 400, 1);
+      uniforms.uAmp.value = 0.18 + hoverBoost * 0.16 + velBoost * 0.1;
+      uniforms.uFreq.value = 0.95 + hoverBoost * 0.45;
+      uniforms.uFlow.value.set(pointerSmooth.x * 0.6, pointerSmooth.y * 0.6, 0);
+
+      rotY += dt * (0.12 + velBoost * 0.8);
+      blobGroup.rotation.set(
+        -pointerSmooth.y * 0.35,
+        rotY + pointerSmooth.x * 0.5,
+        0,
+      );
+
+      // カメラはスクロールに合わせて粒子フィールドの奥へ進む
+      const docH = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1,
+      );
+      const pageP = scrollY / docH;
+      camera.position.set(
+        pointerSmooth.x * 0.5,
+        pointerSmooth.y * 0.35,
+        8 - pageP * 30,
+      );
+      field.rotation.z = t * 0.01 + pageP * 0.6;
+      fieldMat.color.copy(uniforms.uColorA.value);
+
+      renderer.render(scene, camera);
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+      render(Math.min(clock.getDelta(), 0.05));
+    }
+
+    if (reducedMotion) {
+      clock.getDelta();
+      render(0);
+    } else {
+      loop();
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      if (reducedMotion) render(0);
+    });
+  }
+</script>
+
+<script>
+  // Business history / Private Works のカードをポインタに合わせて立体的に傾ける
+  (() => {
+    const canHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!canHover || reduced) return;
+
+    const cards = document.querySelectorAll(
+      "#projects .grid > div, #private_works .grid > div",
+    );
+    const MAX = 7;
+    cards.forEach((card) => {
+      card.classList.add("tilt-card");
+      const glare = document.createElement("span");
+      glare.className = "tilt-glare";
+      glare.setAttribute("aria-hidden", "true");
+      card.appendChild(glare);
+
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.classList.add("is-tilting");
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * MAX}deg) rotateY(${(x - 0.5) * MAX}deg) translateY(-4px)`;
+        card.style.setProperty("--gx", `${x * 100}%`);
+        card.style.setProperty("--gy", `${y * 100}%`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+      });
+    });
+  })();
 </script>
